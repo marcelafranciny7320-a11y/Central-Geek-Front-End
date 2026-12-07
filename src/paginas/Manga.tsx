@@ -12,7 +12,6 @@ function Manga() {
     const [manga, setManga] = useState<tpCards | null>(null);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState("");
-    const [verMais, setVerMais] = useState(false);
 
     useEffect(() => {
         async function carregarManga() {
@@ -179,13 +178,6 @@ function Manga() {
                             </>
                         )}
                     </div>
-
-                    <button
-                        className="card-button"
-                        onClick={() => setVerMais(!verMais)}
-                    >
-                        {verMais ? "Ver menos" : "Ver mais detalhes"}
-                    </button>
                 </div>
             </div>
         </div>

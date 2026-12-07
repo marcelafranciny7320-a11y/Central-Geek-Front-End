@@ -55,6 +55,7 @@ function Cabecalho() {
 
                     <div className="home-botoes">
 
+
                         <Dropdown />
                         
 
@@ -84,7 +85,37 @@ function Cabecalho() {
                     </Link>
 
                 </div>
+                        {login?.id ? (
+                            <Link to="/Perfil/editar">
+                                <img className="img__usuario" src={login.avatarUrl} alt="página do usuario" />
+                            </Link>
+                        ) : (
+                            <Link to="/Login">
+                                <img className="icone__usuario" src={usuario} alt="página do usuario" />
+                            </Link>
+                        )}
 
+                        <div>
+                            <img className="carrinho" src={carrinho} alt="Carrinho" />
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                {/* <div className="user-area">
+                    <Link to="/perfil" className="profile-link">
+                        <img
+                            src="https://github.com/identicons/user.png"
+                            alt="Foto do Perfil"
+                            className="avatar-img"
+                        />
+                        <span>Meu Perfil</span>
+                    </Link>
+
+                </div>
                 <div className="user-menu-container">
                     <button onClick={toggleMenu} className="avatar-button">
                         <img src="https://github.com/identicons/user.png" alt="Avatar" />

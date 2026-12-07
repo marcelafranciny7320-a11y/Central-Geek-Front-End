@@ -1,4 +1,5 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useContext, useState, type ChangeEvent, type FormEvent } from 'react'
+import { UsuarioLogadoContext } from '../contexts/contextAuth';
 
 interface UserProfile {
     USERNAME: string;
@@ -10,7 +11,11 @@ interface UserProfile {
     PHONE_NUMBER: string;
 }
 
+
     export function Perfil () {
+
+      const login = useContext(UsuarioLogadoContext);
+
     const [profile, setProfile]= useState<UserProfile>({
       USERNAME: 'User',
       EMAIL: 'user123@exemplo.com',
@@ -71,7 +76,7 @@ interface UserProfile {
             </div>
           
             <div className='form-group'>
-              <label htmlFor='nome'>Nome Completo/ Usuário </label>
+              <label htmlFor='displayName'>Nome Completo/ Usuário </label>
               <input
                  type='text'
                  id='nome'
@@ -90,19 +95,17 @@ interface UserProfile {
                  name='email'
                  value={profile.EMAIL}
                  onChange={handleChange}
-                 disabled
               />
             </div>
-            <div className="form-row"></div>
             <div className='form-group'>
-              <label htmlFor='cidade'>Cidade </label>
+              <label htmlFor='email'>Senha</label>
               <input
                  type='text'
                  id='cidade'
                  name='cidade'
                  value={profile.CITY}
                  onChange={handleChange}
-                 />
+              />
             </div>
             <div className='form-group form-group-short'>
               <label htmlFor='estado'>Estado</label>

@@ -36,6 +36,26 @@ body {
   border-radius: 50%;
   object-fit: cover;
 }
+.img__usuario{
+  width: 60px;
+  height: 60px;
+  margin-left: 20px;
+  flex: 1;
+  border-radius: 50%;
+}
+
+.icone__usuario {
+  width: 60px;
+  height: 60px;
+  margin-left: 20px;
+  flex: 1;
+}
+
+.carrinho {
+  width: 60px;
+  height: 60px;
+  margin-left: 20px;
+}
 
 .localizacao {
   width: 55px;
@@ -76,7 +96,7 @@ body {
     cursor: pointer;
     margin-right: 21px;
     margin-bottom: 21px;
-    transition: background-color 0.2 ease ;
+    transition: background-color 0.2 ease;
     position: fixed;
     bottom: 20px;
     right: 20px;
@@ -101,11 +121,6 @@ body {
 
 }
 
-.carrinho {
-  width: 40px;
-  height: 40px;
-  margin-left: 20px;
-}
 
 
 .Menu1 {
@@ -539,6 +554,8 @@ input::placeholder {
   }
 }
 
+
+
 .detalheManga-superior {
   height: 400px;
   width: 80%;
@@ -694,7 +711,7 @@ input::placeholder {
 .pagina-manga {
   min-height: 100vh;
   padding: 25px 5%;
-  background-color: #d9dce6;
+  background-color: #0f172a;
   color: #ffffff;
   box-sizing: border-box;
 }
@@ -886,7 +903,7 @@ input::placeholder {
   max-width: 600px;
   margin: 2rem auto;
   padding: 2rem;
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
@@ -931,10 +948,6 @@ input::placeholder {
   gap: 1rem;
 }
 
-.form-group-short {
-  max-width: 80px;
-}
-
 .form-group label {
   font-weight: 600;
   font-size: 0.9rem;
@@ -968,9 +981,6 @@ input::placeholder {
 .btn-salvar:hover {
   background-color: #3700b3;
 }
-
-
-
 
 /*dropdownmenu*/
 .dropdown {
@@ -1012,4 +1022,146 @@ input::placeholder {
 
 .dropdown-item:hover {
   background-color: #f3f4f6;
+}
+/*MEUS MANGAS*/
+
+* {
+  box-sizing: border-box; /* Essencial para incluir o padding no cálculo da largura */
+}
+
+.MeusMangas-Superior {
+  height: 200px;
+  width: 80%;
+  max-width: 1200px;
+  padding: 25px 30px;
+  background-color: #151f37;
+  border: 1px solid var(--border-color);
+  box-shadow: 1px 8px 25px rgba(139, 92, 246, 0.15);
+  margin: 20px auto;
+  font-size: medium;
+  border-radius: 10px;
+}
+
+/* PARTE SUPERIOR */
+.MeusMangas-Superior h1 {
+    font-size: 40px;
+    font-weight: 700;
+    color: #F8FAFC;
+}
+
+.MeusMangas-Superior h1 span {
+    color: #8B5CF6;
+}
+
+
+.MeusMangas-Superior h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #C4B5FD;
+}
+
+.MeusMangas-Inferior {
+  height: auto;
+  min-height: 550px;
+  overflow: visible;
+  max-width: 1200px;
+  background-color: #151f37;
+  border: 1px solid var(--border-color);
+  box-shadow: 1px 8px 25px rgba(139, 92, 246, 0.15);
+  flex-wrap: wrap;
+  margin: 20px auto;
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-direction: row;
+  font-size: medium;
+  border-radius: 10px;
+}
+
+.MeuManga {
+width: calc((100% - 40px) / 3);
+  height: auto; /* Permite que a box cresça conforme o conteúdo, ou mantenha 500px se preferir */
+  padding: 20px;
+  background-color:  var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: 1px 8px 25px rgba(139, 92, 246, 0.15);
+  box-sizing: border-box;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.MeuManga-Imagem {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.MeuManga-Botao-Editar {
+  background-color: var(--accent);
+  width: 50%;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.MeuManga-Botao-Editar:hover {
+  background-color: #6D28D9;
+}
+
+.MeuManga-Botao-Excluir {
+  background-color: #DC4545;
+  width: 50%;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.MeuManga-Botao-Excluir:hover {
+  background-color: #C71515;
+}
+
+.MeuManga-Botao-Editar,
+.MeuManga-Botao-Excluir {
+  padding: 12px 22px;
+  font-size: 16px;
+  min-width: 100px;
+  border-radius: 8px;
+}
+
+.MeuManga-Botoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.MeuManga-Botao-Detalhes {
+  width: 100%;
+}
+
+.MeuManga-Botao-Detalhes {
+    width: 100%;
+    padding: 10px;
+    background-color: #151f37;
+    color: #A78BFA;
+    border: 1px solid #8B5CF6;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.MeuManga-Botao-Detalhes:hover {
+    background-color: #8B5CF6;
+    color: #FFFFFF;
 }
