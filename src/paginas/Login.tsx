@@ -22,8 +22,8 @@ function Login() {
         try {
 
             const logado = await loginUsuario({
-                email: email,
-                passwordHash: senha
+                EMAIL: email,
+                PASSWORDHASH: senha
             });
             setUsuario(logado);
             console.log(logado);

@@ -6,33 +6,32 @@ const API_URL = (
 // Tipos dos mangás
 
 export interface MangaDTO {
-    id: string;
-    title: string;
-    volumeNumber: number;
-    isbn: string;
-    author: string;
-    publisher: string;
-    genre: string;
-    synopsis: string;
-    coverImageUrl: string;
-    condition: string;
-    ownerId: string;
-    notes?: string;
-    createdAt: string;
+    ID: string;
+    TITLE: string;
+    VOLUME_NUMBER: number;
+    ISBN: string;
+    AUTHOR: string;
+    PUBLISHER: string;
+    GENRE: string;
+    SYNOPSIS: string;
+    COVER_IMAGE_URL: string;
+    USE_CONDITION: string;
+    OWNER_ID: string;
+    NOTES: string;
 }
 
 export interface CriarMangaDTO {
-    title: string;
-    volumeNumber: number;
-    isbn: string;
-    author: string;
-    publisher: string;
-    genre: string;
-    synopsis: string;
-    coverImageUrl: string;
-    condition: string;
-    ownerId: string;
-    notes?: string;
+    TITLE: string;
+    VOLUME_NUMBER: number;
+    ISBN: string;
+    AUTHOR: string;
+    PUBLISHER: string;
+    GENRE: string;
+    SYNOPSIS: string;
+    COVER_IMAGE_URL: string;
+    USE_CONDITION: string;
+    OWNER_ID: string;
+    NOTES: string;
 }
 
 interface RespostaListaMangas {
@@ -48,17 +47,17 @@ export interface RespostaCadastroManga {
 // Tipos de usuários
 
 export interface UsuarioDTO {
-    id?: string;
-    email: string;
-    username: string;
-    passwordHash: string;
-    role?: string;
-    displayName: string;
-    bio?: string;
-    avatarUrl?: string;
-    city?: string;
-    state?: string;
-    createdAt?: string;
+    ID?: string;
+    EMAIL: string;
+    USERNAME: string;
+    PASSWORDHASH: string;
+    DISPLAY_NAME: string;
+    BIO?: string;
+    AVATAR_URL?: string;
+    CITY?: string;
+    STATE?: string;
+    PHONE_NUMBER: string;
+    
 }
 
 export interface RespostaLogin {
@@ -66,8 +65,8 @@ export interface RespostaLogin {
 }
 
 export interface LoginDTO {
-    email: string;
-    passwordHash: string;
+    EMAIL: string;
+    PASSWORDHASH: string;
 }
 
 // Função central para requisições

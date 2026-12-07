@@ -22,9 +22,8 @@ function Manga() {
 
                 const mangas = await listarMangas();
                 const mangaEncontrado = mangas.find(
-                    (item) => item.id === id
+                    (item) => item.ID === id
                 );
-
                 if (!mangaEncontrado) {
                     setErro("Mangá não encontrado.");
                     return;
@@ -86,37 +85,37 @@ function Manga() {
             <div className="manga-container">
                 <div className="manga-capa">
                     <img
-                        src={manga.coverImageUrl}
-                        alt={`Capa do mangá ${manga.title}`}
+                        src={manga.COVER_IMAGE_URL}
+                        alt={`Capa do mangá ${manga.TITLE}`}
                     />
                 </div>
 
                 <div className="manga-informacoes">
-                    <h1>{manga.title}</h1>
+                    <h1>{manga.TITLE}</h1>
 
                     <p className="manga-autor">
-                        Por {manga.author}
+                        Por {manga.AUTHOR}
                     </p>
 
                     <p className="manga-genero">
-                        Gênero: {manga.genre}
+                        Gênero: {manga.GENRE}
                     </p>
 
                     <div className="manga-detalhes-lista">
                         <p>
-                            <span>Volume:</span> {manga.volumeNumber}
+                            <span>Volume:</span> {manga.VOLUME_NUMBER}
                         </p>
 
                         <p>
-                            <span>Editora:</span> {manga.publisher}
+                            <span>Editora:</span> {manga.PUBLISHER}
                         </p>
 
                         <p>
-                            <span>ISBN:</span> {manga.isbn}
+                            <span>ISBN:</span> {manga.ISBN}
                         </p>
 
                         <p>
-                            <span>Condição:</span> {manga.condition}
+                            <span>Condição:</span> {manga.USE_CONDITION}
                         </p>
                     </div>
 
@@ -135,50 +134,47 @@ function Manga() {
 
                     <div className="manga-detalhes-lista">
                         <p>
-                            <span>Nome da obra:</span> {manga.title}
+                            <span>Nome da obra:</span> {manga.TITLE}
                         </p>
 
                         <p>
-                            <span>Autor:</span> {manga.author}
+                            <span>Autor:</span> {manga.AUTHOR}
                         </p>
 
                         <p>
-                            <span>Volume:</span> {manga.volumeNumber}
+                            <span>Volume:</span> {manga.VOLUME_NUMBER}
                         </p>
 
                         <p>
-                            <span>Editora:</span> {manga.publisher}
+                            <span>Editora:</span> {manga.PUBLISHER}
                         </p>
 
                         <p>
-                            <span>ISBN:</span> {manga.isbn}
+                            <span>ISBN:</span> {manga.ISBN}
                         </p>
 
                         <p>
-                            <span>Condição:</span> {manga.condition}
+                            <span>Condição:</span> {manga.USE_CONDITION}
                         </p>
 
                         {verMais && (
                             <>
                                 <p>
-                                    <span>Gênero:</span> {manga.genre}
+                                    <span>Gênero:</span> {manga.GENRE}
                                 </p>
 
                                 <p>
                                     <span>Sinopse:</span>{" "}
-                                    {manga.synopsis || "Sem sinopse cadastrada."}
+                                    {manga.SYNOPSIS || "Sem sinopse cadastrada."}
                                 </p>
 
                                 <p>
                                     <span>Observações:</span>{" "}
-                                    {manga.notes || "Nenhuma observação cadastrada."}
+                                    {manga.NOTES|| "Nenhuma observação cadastrada."}
                                 </p>
 
                                 <p>
-                                    <span>Cadastrado em:</span>{" "}
-                                    {manga.createdAt
-                                        ? new Date(manga.createdAt).toLocaleDateString("pt-BR")
-                                        : "Não informado"}
+                                   
                                 </p>
                             </>
                         )}

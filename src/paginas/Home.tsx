@@ -49,7 +49,7 @@ function Home() {
 
             <div className="home-cards">
                 {Cards.map((item) => (
-                    <Card key={item.id} manga={item} />
+                    <Card key={item.ID} manga={item} />
                 ))}
             </div>
 

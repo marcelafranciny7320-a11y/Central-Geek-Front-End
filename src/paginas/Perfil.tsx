@@ -1,24 +1,24 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 
 interface UserProfile {
-    nome: string;
-    email: string;
-    avatarUrl: string;
-    bio: string;
-    cidade: string;
-    estado: string,
-    whatsapp: string;
+    USERNAME: string;
+    EMAIL: string;
+    AVATAR_URL: string;
+    BIO: string;
+    CITY: string;
+    STATE: string,
+    PHONE_NUMBER: string;
 }
 
     export function Perfil () {
     const [profile, setProfile]= useState<UserProfile>({
-      nome: 'User',
-      email: 'user123@exemplo.com',
-      avatarUrl: 'https://github.com/identicons/user.png',
-      bio: 'Colecionador de Shonen e leitor assíduo. Em busca de trocas de mangás clássicos!',
-      cidade: 'São Paulo',
-      estado: 'Sp',
-      whatsapp: '(11)99999-9999',
+      USERNAME: 'User',
+      EMAIL: 'user123@exemplo.com',
+      AVATAR_URL: 'https://github.com/identicons/user.png',
+      BIO: 'Colecionador de Shonen e leitor assíduo. Em busca de trocas de mangás clássicos!',
+      CITY: 'São Paulo',
+      STATE: 'Sp',
+      PHONE_NUMBER: '(11)99999-9999',
     });
 
     const [mensagemSucesso, setMensagemSucesso] = useState(false);
@@ -51,8 +51,8 @@ interface UserProfile {
             
             <div className='avatar-section'>
               <img
-              src={profile.avatarUrl || 'https://via.placeholder.com/120'}
-              alt={`Foto de ${profile.nome}`}
+              src={profile.AVATAR_URL || 'https://via.placeholder.com/120'}
+              alt={`Foto de ${profile.USERNAME}`}
               className="perfil-avatar-preview"
               />
 
@@ -62,7 +62,7 @@ interface UserProfile {
                   type="text"
                   id="avatarUrl"
                   name='avatarUrl'
-                  value={profile.avatarUrl}
+                  value={profile.AVATAR_URL}
                   onChange={handleChange}
                   placeholder="https://link-da-imagem.com/foto.jpg"
 
@@ -76,7 +76,7 @@ interface UserProfile {
                  type='text'
                  id='nome'
                  name='nome'
-                 value={profile.nome}
+                 value={profile.USERNAME}
                  onChange={handleChange}
                  required
               />
@@ -88,7 +88,7 @@ interface UserProfile {
                  type='email'
                  id='email'
                  name='email'
-                 value={profile.email}
+                 value={profile.EMAIL}
                  onChange={handleChange}
                  disabled
               />
@@ -100,7 +100,7 @@ interface UserProfile {
                  type='text'
                  id='cidade'
                  name='cidade'
-                 value={profile.cidade}
+                 value={profile.CITY}
                  onChange={handleChange}
                  />
             </div>
@@ -110,7 +110,7 @@ interface UserProfile {
                  type='text'
                  id='estado'
                  name='estado'
-                 value={profile.estado}
+                 value={profile.STATE}
                  onChange={handleChange}
                  maxLength={2}
                 />
@@ -121,7 +121,7 @@ interface UserProfile {
                  type='text'
                  id='whatsapp'
                  name='whatsapp'
-                 value={profile.whatsapp}
+                 value={profile.PHONE_NUMBER}
                  onChange={handleChange}
                  placeholder="(00) 00000-0000"
                />
@@ -131,7 +131,7 @@ interface UserProfile {
               <textarea
                  id='bio'
                  name='bio'
-                 value={profile.bio}
+                 value={profile.BIO}
                  onChange={handleChange}
                  placeholder="Conte um pouco sobre suas coleções e mangás favoritos..."
                />

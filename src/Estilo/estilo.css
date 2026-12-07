@@ -28,11 +28,13 @@ body {
   justify-content: center;
 }
 
-.imgusuario {
+.img__usuario {
   width: 40px;
   height: 40px;
   margin-left: 20px;
   flex: 1;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .localizacao {
@@ -323,7 +325,7 @@ input::placeholder {
 
 /* Componente Card de Mangá */
 .card {
-  width: 280px;
+  width: 30rem;;
   background-color: var(--bg-card);
   display: flex;
   flex-direction: column;
@@ -965,4 +967,49 @@ input::placeholder {
 
 .btn-salvar:hover {
   background-color: #3700b3;
+}
+
+
+
+
+/*dropdownmenu*/
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-btn:hover {
+  background-color: #211a32;
+}
+
+
+
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 1px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background-color: #9c48f8;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 14px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background-color: #f3f4f6;
 }
