@@ -57,7 +57,7 @@ function MeusMangas() {
 
                 {mangas.map((manga) => (
                     <MeuManga
-                        key={manga.id}
+                        key={manga.ID}
                         manga={manga}
                     />
                 ))}
