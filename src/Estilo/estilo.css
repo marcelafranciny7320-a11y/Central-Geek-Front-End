@@ -322,69 +322,122 @@ input::placeholder {
 }
 
 .home-cards {
-  background-color: var(--bg-main);
-  padding: 40px 20px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 550px;
+    margin: 20px auto;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 20px;
+    background-color: #151f37;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 1px 8px 25px rgba(139, 92, 246, 0.15);
 }
 
-/* Componente Card de Mangá */
+
+
+/* CONTAINER DOS CARDS */
+.container-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 20px auto;
+}
+
+/* COMPONENTE CARD DE MANGÁ */
+
+
+
+
 .card {
-  width: 280px;
+  width: calc((100% - 40px) / 3);
   background-color: var(--bg-card);
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-  padding: 16px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  padding: 20px;
   border: 1px solid var(--border-color);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: all 0.3s ease-in-out;
 }
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+  border-color: #DC4545;
 }
 
 .card-image-container {
-  height: 220px;
+  height: 400px;
   width: 100%;
-  border-radius: 8px;
+  border-radius: 6px;
   overflow: hidden;
+  background-color: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.2);
 }
 
 .card-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+    border-radius: 6px;
 }
 
+
 .card-content {
-  padding: 12px 0 0 0;
+  margin-top: 15px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 10px;
+  background-color: rgba(139, 92, 246, 0.08);
+  border-radius: 8px;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.card-content h3 {
+  color: #c4a5ff;
+  font-size: 25px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.card-content p {
+  font-size: 16px;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.card-content b {
+  color: white;
 }
 
 .card-button {
-  width: 100%;
-  height: 40px;
-  background-color: var(--accent);
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  margin-top: 15px;
-  transition: background-color 0.2s ease;
+    width: 100%;
+    padding: 10px;
+    background-color: #151f37;
+    color: #A78BFA;
+    border: 1px solid #8B5CF6;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
 }
 
 .card-button:hover {
-  background-color: var(--accent-hover);
+    background-color: #8B5CF6;
+    color: #FFFFFF;
 }
-
 
 /* ===== RODAPÉ CENTRAL GEEK ===== */
 
@@ -976,10 +1029,11 @@ input::placeholder {
 
 
 
+
 /*MEUS MANGAS*/
 
 * {
-  box-sizing: border-box; /* Essencial para incluir o padding no cálculo da largura */
+  box-sizing: border-box;
 }
 
 .MeusMangas-Superior {
@@ -995,7 +1049,6 @@ input::placeholder {
   border-radius: 10px;
 }
 
-/* PARTE SUPERIOR */
 .MeusMangas-Superior h1 {
     font-size: 40px;
     font-weight: 700;
@@ -1006,15 +1059,11 @@ input::placeholder {
     color: #8B5CF6;
 }
 
-
 .MeusMangas-Superior h2 {
     font-size: 20px;
     font-weight: 600;
     color: #C4B5FD;
 }
-
-
-
 
 .MeusMangas-Inferior {
   height: auto;
@@ -1036,24 +1085,40 @@ input::placeholder {
 }
 
 .MeuManga {
-width: calc((100% - 40px) / 3);
-  height: auto; /* Permite que a box cresça conforme o conteúdo, ou mantenha 500px se preferir */
+  width: calc((100% - 40px) / 3);
+  height: auto;
   padding: 20px;
-  background-color:  var(--bg-card);
+  background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   box-shadow: 1px 8px 25px rgba(139, 92, 246, 0.15);
   box-sizing: border-box;
   border-radius: 10px;
   flex-shrink: 0;
-
 }
 
 .MeuManga-Imagem {
-  width: 100%;
-  height: 320px;
-  object-fit: cover;
-  border-radius: 6px;
-  display: block;
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 6px;
+    background-color: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.MeuManga-Imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+}
+
+.MeuManga:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+    border-color: #DC4545;
 }
 
 .MeuManga-Botao-Editar {
@@ -1101,10 +1166,6 @@ width: calc((100% - 40px) / 3);
 }
 
 .MeuManga-Botao-Detalhes {
-  width: 100%;
-}
-
-.MeuManga-Botao-Detalhes {
     width: 100%;
     padding: 10px;
     background-color: #151f37;
@@ -1121,4 +1182,33 @@ width: calc((100% - 40px) / 3);
 .MeuManga-Botao-Detalhes:hover {
     background-color: #8B5CF6;
     color: #FFFFFF;
+}
+
+.MeuManga-Informacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    margin-top: 15px;
+    background-color: rgba(139, 92, 246, 0.08);
+    border-radius: 8px;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.MeuManga-Informacoes h3 {
+    color: #c4a5ff;
+    font-size: 25px;
+    margin-bottom: 8px;
+    align-self: center;
+    text-align: center;
+}
+
+.MeuManga-Informacoes p {
+    font-size: 16px;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+.MeuManga-Informacoes b {
+    color: white;
 }

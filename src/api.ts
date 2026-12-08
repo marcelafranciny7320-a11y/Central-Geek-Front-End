@@ -119,6 +119,12 @@ export async function listarMangas(): Promise<MangaDTO[]> {
     return resposta.mangas;
 }
 
+export async function listarMeusMangas(id: string): Promise<MangaDTO[]> {
+    const resposta = await requisicaoAPI<RespostaListaMangas>(`/mangas/usuario/${id}`);
+
+    return resposta.mangas;
+}
+
 export function buscarMangaPorId(id: string) {
     return requisicaoAPI<unknown>(`/mangas/${id}`);
 }
