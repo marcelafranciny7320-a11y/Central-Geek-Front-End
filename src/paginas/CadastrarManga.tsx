@@ -13,18 +13,18 @@ function CadastrarManga() {
         const dadosFormulario = new FormData(formulario);
 
         const dados = {
-            title: String(dadosFormulario.get("title")),
-            volumeNumber: Number(dadosFormulario.get("volumeNumber")),
-            isbn: String(dadosFormulario.get("isbn")),
-            author: String(dadosFormulario.get("author")),
-            publisher: String(dadosFormulario.get("publisher")),
-            genre: String(dadosFormulario.get("genre")),
-            synopsis: String(dadosFormulario.get("synopsis")),
-            coverImageUrl: String(dadosFormulario.get("coverImageUrl")),
-            condition: String(dadosFormulario.get("condition")) as
+            TITLE: String(dadosFormulario.get("title")),
+            VOLUME_NUMBER: Number(dadosFormulario.get("volumeNumber")),
+            ISBN: String(dadosFormulario.get("isbn")),
+            AUTHOR: String(dadosFormulario.get("author")),
+            PUBLISHER: String(dadosFormulario.get("publisher")),
+            GENRE: String(dadosFormulario.get("genre")),
+            SYNOPSIS: String(dadosFormulario.get("synopsis")),
+            COVER_IMAGE_URL: String(dadosFormulario.get("coverImageUrl")),
+            USE_CONDITION: String(dadosFormulario.get("condition")) as
                 "NOVO" | "SEMINOVO" | "USADO",
-            ownerId: String(dadosFormulario.get("ownerId")),
-            notes: String(dadosFormulario.get("notes") || ""),
+            OWNER_ID: String(dadosFormulario.get("ownerId")),
+            NOTES: String(dadosFormulario.get("notes") || ""),
         };
 
         setMensagem("");

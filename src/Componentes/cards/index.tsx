@@ -17,28 +17,28 @@ function Card({ manga }: Props) {
             <div className="card-image-container">
                 <img
                     className="card-image"
-                    src={manga.coverImageUrl}
-                    alt={`Capa do mangá ${manga.title}`}
+                    src={manga.COVER_IMAGE_URL}
+                    alt={`Capa do mangá ${manga.TITLE}`}
                 />
             </div>
 
             <div className="card-content">
-                <h3>{manga.title}</h3>
+                <h3>{manga.TITLE}</h3>
 
                 <p>
-                    Volume: <b>{manga.volumeNumber}</b>
+                    Volume: <b>{manga.VOLUME_NUMBER}</b>
                 </p>
 
                 <p>
-                    Autor: <b>{manga.author}</b>
+                    Autor: <b>{manga.AUTHOR}</b>
                 </p>
 
                 <p>
-                    Editora: <b>{manga.publisher}</b>
+                    Editora: <b>{manga.PUBLISHER}</b>
                 </p>
 
                 <p>
-                    ISBN: <b>{manga.isbn}</b>
+                    ISBN: <b>{manga.ISBN}</b>
                 </p>
 
                 <br />

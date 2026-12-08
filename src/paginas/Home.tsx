@@ -21,7 +21,7 @@ function Home() {
     const pesquisa = searchParams.get("busca") || "";
 
     const FiltraManga = Cards.filter((item) =>
-        item.title.toLowerCase().includes(pesquisa.toLowerCase())
+        item.TITLE.toLowerCase().includes(pesquisa.toLowerCase())
     );
 
     const carregarCardsAsync = useCallback(async () => {
@@ -57,9 +57,8 @@ function Home() {
 
             {/* BOX QUE ENVOLVE TODOS OS CARDS */}
             <div className="home-cards">
-
-                {FiltraManga.map((item) => (
-                    <Card key={item.id} manga={item} />
+                {Cards.map((item) => (
+                    <Card key={item.ID} manga={item} />
                 ))}
 
             </div>

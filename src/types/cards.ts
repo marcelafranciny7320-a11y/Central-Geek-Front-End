@@ -1,15 +1,14 @@
 export type tpCards = {
-    id: string;
-    title: string;
-    volumeNumber: number;
-    isbn: string;
-    author: string;
-    publisher: string;
-    genre: string;
-    synopsis: string;
-    coverImageUrl: string;
-    condition: string;
-    ownerId: string;
-    notes?: string;
-    createdAt: string;
+    ID: string;
+    TITLE: string;
+    VOLUME_NUMBER: number;
+    ISBN: string;
+    AUTHOR: string;
+    PUBLISHER: string;
+    GENRE: string;
+    SYNOPSIS: string;
+    COVER_IMAGE_URL: string;
+    USE_CONDITION: string;
+    OWNER_ID: string;
+    NOTES: string;
 };

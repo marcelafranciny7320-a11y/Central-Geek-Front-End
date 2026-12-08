@@ -7,6 +7,11 @@ function Cadastro() {
     const [usuario, setUsuario] = useState("");
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
+    const [biografia, setBiografia] = useState("");
+    const [avatar, setAvatar] = useState("");
+    const [cidade, setCidade] = useState("");
+    const [estado, setEstado] = useState("");
+    const [telefone, setTelefone] = useState("");
     const [mensagem, setMensagem] = useState("");
     const [carregando, setCarregando] = useState(false);
 
@@ -17,10 +22,16 @@ function Cadastro() {
 
         try {
             await cadastrarUsuario({
-                displayName: nome,
-                username: usuario,
-                email: email,
-                passwordHash: senha,
+                DISPLAY_NAME: nome,
+                USERNAME: usuario,
+                EMAIL: email,
+                PASSWORDHASH: senha,
+                BIO: biografia,
+                AVATAR_URL: avatar,
+                CITY: cidade,
+                STATE: estado,
+                PHONE_NUMBER: telefone,
+
             });
 
             setMensagem("Cadastro realizado com sucesso!");
@@ -85,6 +96,68 @@ function Cadastro() {
                 type="password"
                 value={senha}
                 onChange={(e) => setSenha(e.target.value)}
+                placeholder="Digite sua senha"
+                required
+            />
+
+            {/*comentario separacao*/}
+
+             <br /><br />
+
+            <label htmlFor="biografia">Biografia:</label>
+            <input
+                id="biografia"
+                type="text"
+                value={biografia}
+                onChange={(e) => setBiografia(e.target.value)}
+                placeholder="Digite sua biografia"
+                required
+            />
+
+              <br /><br />
+
+            <label htmlFor="avatar">Avatar:</label>
+            <input
+                id="avatar"
+                type="text"
+                value={avatar}
+                onChange={(e) => setAvatar(e.target.value)}
+                placeholder="Coloque seu avatar"
+                required
+            />
+
+              <br /><br />
+
+            <label htmlFor="cidade">Cidade:</label>
+            <input
+                id="cidade"
+                type="text"
+                value={cidade}
+                onChange={(e) => setCidade(e.target.value)}
+                placeholder="Digite sua senha"
+                required
+            />
+
+              <br /><br />
+
+            <label htmlFor="estado">Estado:</label>
+            <input
+                id="estado"
+                type="text"
+                value={estado}
+                onChange={(e) => setEstado(e.target.value)}
+                placeholder="Digite seu estado"
+                required
+            />
+
+              <br /><br />
+
+            <label htmlFor="telefone">Telefone:</label>
+            <input
+                id="telefone"
+                type="text"
+                value={telefone}
+                onChange={(e) => setTelefone(e.target.value)}
                 placeholder="Digite sua senha"
                 required
             />
