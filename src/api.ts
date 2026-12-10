@@ -1,4 +1,3 @@
-
 const API_URL = (
     import.meta.env.VITE_API_URL || "http://localhost:3000"
 ).replace(/\/$/, "");
@@ -37,6 +36,11 @@ export interface CriarMangaDTO {
 interface RespostaListaMangas {
     message: string;
     mangas: MangaDTO[];
+}
+
+interface RespostaMangaPorId {
+    message: string;
+    manga: MangaDTO;
 }
 
 export interface RespostaCadastroManga {
@@ -117,8 +121,14 @@ export async function listarMangas(): Promise<MangaDTO[]> {
     return resposta.mangas;
 }
 
-export function buscarMangaPorId(id: string) {
-    return requisicaoAPI<unknown>(`/mangas/${id}`);
+export async function buscarMangaPorId(id: string): Promise<MangaDTO> {
+    const resposta = await requisicaoAPI<RespostaMangaPorId>(`/mangas/${id}`);
+
+    if (!resposta.manga) {
+        throw new Error(resposta.message || "Mangá não encontrado.");
+    }
+
+    return resposta.manga;
 }
 
 export function cadastrarManga(dados: CriarMangaDTO) {

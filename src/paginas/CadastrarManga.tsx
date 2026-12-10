@@ -1,10 +1,13 @@
 
-import { useState, type FormEvent } from "react";
+import { useContext, useState, type FormEvent } from "react";
 import { cadastrarManga } from "../api";
+import { UsuarioLogadoContext } from "../contexts/contextAuth";
 
 function CadastrarManga() {
     const [mensagem, setMensagem] = useState("");
     const [carregando, setCarregando] = useState(false);
+
+    const login = useContext(UsuarioLogadoContext) 
 
     async function handleCadastrar(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -23,7 +26,7 @@ function CadastrarManga() {
             COVER_IMAGE_URL: String(dadosFormulario.get("coverImageUrl")),
             USE_CONDITION: String(dadosFormulario.get("condition")) as
                 "NOVO" | "SEMINOVO" | "USADO",
-            OWNER_ID: String(dadosFormulario.get("ownerId")),
+            OWNER_ID: String(login?.id),
             NOTES: String(dadosFormulario.get("notes") || ""),
         };
 
@@ -106,16 +109,6 @@ function CadastrarManga() {
                 <option value="SEMINOVO">Seminovo</option>
                 <option value="USADO">Usado</option>
             </select>
-
-            <br /><br />
-
-            <label htmlFor="ownerId">ID do proprietário:</label>
-            <input
-                id="ownerId"
-                name="ownerId"
-                placeholder="ID do usuário cadastrado"
-                required
-            />
 
             <br /><br />
 

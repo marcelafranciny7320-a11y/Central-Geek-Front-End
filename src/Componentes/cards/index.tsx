@@ -43,7 +43,7 @@ function Card({ manga }: Props) {
 
                 <br />
 
-                <button className="card-button" onClick={() => navegador('/detalhe-livro')}>
+                <button className="card-button" onClick={() => navegador(`/detalhes/${manga.ID}`)}>
                     Ver detalhes
                 </button>
             </div>

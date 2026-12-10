@@ -30,7 +30,7 @@ function App() {
           <Route path="/CadastrarManga" element={<CadastrarManga />} />
           <Route path="/Login" element={<Login />} />
           <Route path="*" element={<NotFound />} />
-          <Route path="/detalhe-livro" element={<DetalheManga />} />
+          <Route path="/detalhes/:id" element={<DetalheManga />} />
           <Route path="/manga" element={<Manga />} />
           <Route path="/manga/:id" element={<Manga />} />
           <Route path="/MeusMangas" element={<MeusMangas />} />

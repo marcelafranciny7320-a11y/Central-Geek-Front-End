@@ -1,38 +1,90 @@
-import { useContext, useState } from "react";
+
+import { useContext, useState, useEffect, useRef } from "react";
 import "../../Estilo/estilo.css";
 import usuario from "../../assets/usuario.png";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { UsuarioLogadoContext } from "../../contexts/contextAuth";
 
 export function Dropdown() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const items = ["Perfil", "Configurações", "Sair"];
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
 
-  function handleSelect(item: any) {
-    console.log("Selecionado:", item);
-    setIsOpen(false);
-  }
+  const items = [
+    "Perfil",
+    "Meus Mangás",
+    "Minhas Negociações",
+    "Sair"
+  ];
+
+  const rotas: Record<string, string> = {
+  "Perfil": "/Perfil/editar",
+  "Meus Mangás": "/MeusMangas",
+  "Minhas Negociações": "/MinhasNegociacoes",
+  "Sair": "/"
+};
 
   const login = useContext(UsuarioLogadoContext);
 
+
+
+
+  // Fecha o dropdown ao clicar fora dele
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  // Fecha o menu e navega para Home
+  function handleSelect(item: string) {
+    console.log("Selecionado:", item);
+
+    setIsOpen(false);
+
+    const rota = rotas[item];
+
+    if (rota) {
+        navigate(rota);
+    }
+}
+
   return (
-    <div className="dropdown">
+    <div className="dropdown" ref={dropdownRef}>
 
       <div
         className="dropdown-btn"
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => setIsOpen((prev) => login?.id ? !prev : prev)}
       >
         {login?.id ? (
-                            <Link to="/Perfil/editar">
-                                <img className="img__usuario" src={login.avatarUrl} alt="página do usuario" />
-                            </Link>
-
-                        ) : (
-                            <Link to="/Login">
-                                <img className="icone__usuario" src={usuario} alt="página do usuario" />
-                            </Link>
-                        )}
+          <div >
+            <img
+              className="img__usuario"
+              src={login.avatarUrl}
+              alt="página do usuario"
+            />
+          </div>
+        ) : (
+          <Link to="/Login">
+            <img
+              className="icone__usuario"
+              src={usuario}
+              alt="página do usuario"
+            />
+          </Link>
+        )}
       </div>
 
       {isOpen && (
@@ -46,11 +98,11 @@ export function Dropdown() {
               >
                 {item}
               </button>
-            </li>
+            </li> 
           ))}
         </ul>
       )}
+
     </div>
   );
 }
-
