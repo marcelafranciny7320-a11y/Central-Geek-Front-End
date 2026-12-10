@@ -1,7 +1,8 @@
+
 import { useContext } from "react";
 import { UsuarioLogadoContext } from "../../contexts/contextAuth";
 
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams, useLocation } from "react-router-dom";
 import logo from "../../assets/logo.png";
 import carrinho from "../../assets/carrinho.png";
 import { Dropdown } from "../menuzinho";
@@ -11,8 +12,17 @@ function Cabecalho() {
 
     // const [isMenuOpen, setIsMenuOpen] = useState(false);
     // const toggleMenu = () => setIsMenuOpen((isOpen) => !isOpen);
+
     const login = useContext(UsuarioLogadoContext);
 
+    // Identifica a página atual
+    const location = useLocation();
+
+    // Define em quais páginas a barra de pesquisa aparece
+    const mostrarPesquisa =
+        location.pathname === "/" ||
+        location.pathname === "/MeusMangas";
+        location.pathname === "/Negociar";
 
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -41,38 +51,31 @@ function Cabecalho() {
                         <img className="logo" src={logo} alt="Página inicial" />
                     </Link>
 
-                    <div className="home-pesquisa-input">
+                    {mostrarPesquisa && (
+                        <div className="home-pesquisa-input">
 
-                        <input
-                            className="home-pesquisa-input-campo"
-                            type="text"
-                            placeholder="Pesquisar..."
-                            value={pesquisa}
-                            onChange={(e) => atualizarPesquisa(e.target.value)}
-                        />
+                            <input
+                                className="home-pesquisa-input-campo"
+                                type="text"
+                                placeholder="Pesquisar..."
+                                value={pesquisa}
+                                onChange={(e) => atualizarPesquisa(e.target.value)}
+                            />
 
-                    </div>
+                        </div>
+                    )}
 
                     <div className="home-botoes">
 
-
                         <Dropdown />
-                        
 
-                        
                         {/* <div>
                             <img className="carrinho" src={carrinho} alt="Carrinho" />
-                        </div>  */}
-
-
-
+                        </div> */}
 
                     </div>
 
                 </div>
-
-
-
 
                 {/* <div className="user-area">
                     <Link to="/perfil" className="profile-link">
@@ -154,4 +157,3 @@ function Cabecalho() {
 }
 
 export default Cabecalho;
-
