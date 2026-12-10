@@ -1,6 +1,6 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { X, MessageCircle, Copy, Check, Mail } from "lucide-react";
 import { listarMangas } from "../api";
 import type { tpCards } from "../types/cards";
 import "../Estilo/estilo.css";
@@ -12,6 +12,10 @@ function Manga() {
     const [manga, setManga] = useState<tpCards | null>(null);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState("");
+
+    // Estados do Modal de Contato
+    const [modalAberto, setModalAberto] = useState(false);
+    const [copiado, setCopiado] = useState(false);
 
     useEffect(() => {
         async function carregarManga() {
@@ -44,11 +48,16 @@ function Manga() {
         carregarManga();
     }, [id]);
 
-    function handleContato() {
-        alert(
-            "Em breve você poderá entrar em contato diretamente com o proprietário."
-        );
-    }
+    // Fechar modal ao apertar ESC
+    useEffect(() => {
+        function handleKeyDown(e: KeyboardEvent) {
+            if (e.key === "Escape") setModalAberto(false);
+        }
+        if (modalAberto) {
+            window.addEventListener("keydown", handleKeyDown);
+        }
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [modalAberto]);
 
     if (carregando) {
         return (
@@ -71,6 +80,33 @@ function Manga() {
                 <p role="alert">{erro || "Mangá não encontrado."}</p>
             </div>
         );
+    }
+
+    // Dados do proprietário (ajuste os nomes dos campos conforme seu types/cards.ts)
+    const dadosManga = manga as any;
+    const nomeProprietario = dadosManga.ownerName || dadosManga.user?.name || "Proprietário";
+    const telefoneProprietario = dadosManga.ownerPhone || dadosManga.user?.phone || "+55 (11) 99999-9999";
+    const emailProprietario = dadosManga.ownerEmail || dadosManga.user?.email || "contato@centralgeek.com";
+
+    // Gera iniciais para o avatar (ex: "João Vítor" -> "JV")
+    const iniciais = nomeProprietario
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((n: string) => n[0].toUpperCase())
+        .join("");
+
+    // Link direto para o WhatsApp com mensagem pronta
+    const numeroLimpo = telefoneProprietario.replace(/\D/g, "");
+    const mensagemWhats = encodeURIComponent(
+        `Olá ${nomeProprietario}! Vi seu mangá "${manga.title}" (Vol. ${manga.volumeNumber}) na Central Geek e tenho interesse.`
+    );
+    const linkWhatsApp = `https://wa.me/${numeroLimpo}?text=${mensagemWhats}`;
+
+    function handleCopiarNumero() {
+        navigator.clipboard.writeText(telefoneProprietario);
+        setCopiado(true);
+        setTimeout(() => setCopiado(false), 2000);
     }
 
     return (
@@ -104,7 +140,7 @@ function Manga() {
                     <div className="manga-botoes">
                         <button
                             className="btn-comprar-manga"
-                            onClick={handleContato}
+                            onClick={() => setModalAberto(true)}
                         >
                             Entrar em contato com o proprietário
                         </button>
@@ -162,6 +198,71 @@ function Manga() {
                     </div>
                 </div>
             </div>
+
+            {/* MODAL DE CONTATO DO PROPRIETÁRIO */}
+            {modalAberto && (
+                <div
+                    className="modal-contato-overlay"
+                    onClick={() => setModalAberto(false)}
+                >
+                    <div
+                        className="modal-contato-box"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <button
+                            className="modal-contato-fechar"
+                            onClick={() => setModalAberto(false)}
+                            aria-label="Fechar modal"
+                        >
+                            <X size={22} />
+                        </button>
+
+                        <h2>Informações de Contato</h2>
+                        <p className="modal-contato-subtitulo">
+                            Entre em contato com o proprietário para negociar a obra.
+                        </p>
+
+                        <div className="modal-contato-usuario">
+                            <div className="modal-contato-avatar">
+                                {iniciais || "PR"}
+                            </div>
+                            <div className="modal-contato-dados">
+                                <strong>{nomeProprietario} (Proprietário)</strong>
+                                <span>{telefoneProprietario}</span>
+                            </div>
+                        </div>
+
+                        <a
+                            href={linkWhatsApp}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-modal-whatsapp"
+                        >
+                            <MessageCircle size={20} />
+                            Conversar no WhatsApp
+                        </a>
+
+                        <div className="modal-contato-acoes">
+                            <button
+                                type="button"
+                                className="btn-modal-secundario"
+                                onClick={handleCopiarNumero}
+                            >
+                                {copiado ? <Check size={16} /> : <Copy size={16} />}
+                                {copiado ? "Copiado!" : "Copiar número"}
+                            </button>
+
+                            <a
+                                href={`mailto:${emailProprietario}?subject=${encodeURIComponent(`Interesse no mangá ${manga.title}`)}`}
+                                className="btn-modal-secundario"
+                            >
+                                <Mail size={16} />
+                                Enviar E-mail
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

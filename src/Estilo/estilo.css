@@ -973,3 +973,167 @@ input::placeholder {
 .btn-salvar:hover {
   background-color: #3700b3;
 }
+
+/* =========================================
+   MODAL DE CONTATO DO PROPRIETÁRIO
+   ========================================= */
+.modal-contato-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(10, 14, 23, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1000;
+    animation: fadeInModal 0.2s ease-out;
+}
+
+.modal-contato-box {
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    background-color: #1e2536;
+    border: 1px solid #2e374d;
+    border-radius: 14px;
+    padding: 2rem;
+    color: #ffffff;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-contato-fechar {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: transparent;
+    border: none;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.modal-contato-fechar:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.modal-contato-box h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0 0 0.4rem 0;
+    color: #ffffff;
+}
+
+.modal-contato-subtitulo {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    margin: 0 0 1.5rem 0;
+}
+
+.modal-contato-usuario {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.modal-contato-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #3a445c;
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.modal-contato-dados {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.modal-contato-dados strong {
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.modal-contato-dados span {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+}
+
+.btn-modal-whatsapp {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background-color: #25d366;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.98rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-bottom: 0.85rem;
+}
+
+.btn-modal-whatsapp:hover {
+    background-color: #1ebe5d;
+}
+
+.btn-modal-whatsapp:active {
+    transform: scale(0.99);
+}
+
+.modal-contato-acoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.btn-modal-secundario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.7rem 0.85rem;
+    background-color: #2f384d;
+    border: 1px solid #404b66;
+    border-radius: 8px;
+    color: #f1f5f9;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-modal-secundario:hover {
+    background-color: #3b465e;
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
