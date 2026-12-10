@@ -1,10 +1,13 @@
 
-import { useState, type FormEvent } from "react";
+import { useContext, useState, type FormEvent } from "react";
 import { cadastrarManga } from "../api";
+import { UsuarioLogadoContext } from "../contexts/contextAuth";
 
 function CadastrarManga() {
     const [mensagem, setMensagem] = useState("");
     const [carregando, setCarregando] = useState(false);
+
+    const login = useContext(UsuarioLogadoContext) 
 
     async function handleCadastrar(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -13,18 +16,18 @@ function CadastrarManga() {
         const dadosFormulario = new FormData(formulario);
 
         const dados = {
-            title: String(dadosFormulario.get("title")),
-            volumeNumber: Number(dadosFormulario.get("volumeNumber")),
-            isbn: String(dadosFormulario.get("isbn")),
-            author: String(dadosFormulario.get("author")),
-            publisher: String(dadosFormulario.get("publisher")),
-            genre: String(dadosFormulario.get("genre")),
-            synopsis: String(dadosFormulario.get("synopsis")),
-            coverImageUrl: String(dadosFormulario.get("coverImageUrl")),
-            condition: String(dadosFormulario.get("condition")) as
+            TITLE: String(dadosFormulario.get("title")),
+            VOLUME_NUMBER: Number(dadosFormulario.get("volumeNumber")),
+            ISBN: String(dadosFormulario.get("isbn")),
+            AUTHOR: String(dadosFormulario.get("author")),
+            PUBLISHER: String(dadosFormulario.get("publisher")),
+            GENRE: String(dadosFormulario.get("genre")),
+            SYNOPSIS: String(dadosFormulario.get("synopsis")),
+            COVER_IMAGE_URL: String(dadosFormulario.get("coverImageUrl")),
+            USE_CONDITION: String(dadosFormulario.get("condition")) as
                 "NOVO" | "SEMINOVO" | "USADO",
-            ownerId: String(dadosFormulario.get("ownerId")),
-            notes: String(dadosFormulario.get("notes") || ""),
+            OWNER_ID: String(login?.id),
+            NOTES: String(dadosFormulario.get("notes") || ""),
         };
 
         setMensagem("");
@@ -106,16 +109,6 @@ function CadastrarManga() {
                 <option value="SEMINOVO">Seminovo</option>
                 <option value="USADO">Usado</option>
             </select>
-
-            <br /><br />
-
-            <label htmlFor="ownerId">ID do proprietário:</label>
-            <input
-                id="ownerId"
-                name="ownerId"
-                placeholder="ID do usuário cadastrado"
-                required
-            />
 
             <br /><br />
 

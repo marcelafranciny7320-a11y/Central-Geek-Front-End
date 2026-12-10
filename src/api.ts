@@ -1,4 +1,3 @@
-
 const API_URL = (
     import.meta.env.VITE_API_URL || "http://localhost:3000"
 ).replace(/\/$/, "");
@@ -6,38 +5,42 @@ const API_URL = (
 // Tipos dos mangás
 
 export interface MangaDTO {
-    id: string;
-    title: string;
-    volumeNumber: number;
-    isbn: string;
-    author: string;
-    publisher: string;
-    genre: string;
-    synopsis: string;
-    coverImageUrl: string;
-    condition: string;
-    ownerId: string;
-    notes?: string;
-    createdAt: string;
+    ID: string;
+    TITLE: string;
+    VOLUME_NUMBER: number;
+    ISBN: string;
+    AUTHOR: string;
+    PUBLISHER: string;
+    GENRE: string;
+    SYNOPSIS: string;
+    COVER_IMAGE_URL: string;
+    USE_CONDITION: string;
+    OWNER_ID: string;
+    NOTES: string;
 }
 
 export interface CriarMangaDTO {
-    title: string;
-    volumeNumber: number;
-    isbn: string;
-    author: string;
-    publisher: string;
-    genre: string;
-    synopsis: string;
-    coverImageUrl: string;
-    condition: string;
-    ownerId: string;
-    notes?: string;
+    TITLE: string;
+    VOLUME_NUMBER: number;
+    ISBN: string;
+    AUTHOR: string;
+    PUBLISHER: string;
+    GENRE: string;
+    SYNOPSIS: string;
+    COVER_IMAGE_URL: string;
+    USE_CONDITION: string;
+    OWNER_ID: string;
+    NOTES: string;
 }
 
 interface RespostaListaMangas {
     message: string;
     mangas: MangaDTO[];
+}
+
+interface RespostaMangaPorId {
+    message: string;
+    manga: MangaDTO;
 }
 
 export interface RespostaCadastroManga {
@@ -48,18 +51,17 @@ export interface RespostaCadastroManga {
 // Tipos de usuários
 
 export interface UsuarioDTO {
-    id?: string;
-    email: string;
-    username: string;
-    passwordHash: string;
-    role?: string;
-    displayName: string;
-    bio?: string;
-    avatarUrl?: string;
-    city?: string;
-    state?: string;
-    whatsapp: string;
-    createdAt?: string;
+    ID?: string;
+    EMAIL: string;
+    USERNAME: string;
+    PASSWORDHASH: string;
+    DISPLAY_NAME: string;
+    BIO?: string;
+    AVATAR_URL?: string;
+    CITY?: string;
+    STATE?: string;
+    PHONE_NUMBER: string;
+    
 }
 
 export interface RespostaLogin {
@@ -67,8 +69,8 @@ export interface RespostaLogin {
 }
 
 export interface LoginDTO {
-    email: string;
-    passwordHash: string;
+    EMAIL: string;
+    PASSWORDHASH: string;
 }
 
 // Função central para requisições
@@ -119,8 +121,19 @@ export async function listarMangas(): Promise<MangaDTO[]> {
     return resposta.mangas;
 }
 
-export function buscarMangaPorId(id: string) {
-    return requisicaoAPI<unknown>(`/mangas/${id}`);
+export async function buscarMangaPorId(id: string): Promise<MangaDTO> {
+    const resposta = await requisicaoAPI<RespostaMangaPorId>(`/mangas/${id}`);
+
+    if (!resposta.manga) {
+        throw new Error(resposta.message || "Mangá não encontrado.");
+    }
+
+    return resposta.manga;
+}
+export async function listarMeusMangas(id: string): Promise<MangaDTO[]> {
+    const resposta = await requisicaoAPI<RespostaListaMangas>(`/mangas/usuario/${id}`);
+
+    return resposta.mangas;
 }
 
 export function cadastrarManga(dados: CriarMangaDTO) {

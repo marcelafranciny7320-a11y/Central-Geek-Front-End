@@ -28,12 +28,22 @@ body {
   justify-content: center;
 }
 
+.img__usuario {
+  width: 40px;
+  height: 40px;
+  margin-left: 20px;
+  flex: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
 .img__usuario{
   width: 60px;
   height: 60px;
   margin-left: 20px;
   flex: 1;
   border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid var(--primary);
 }
 
 .icone__usuario {
@@ -271,21 +281,23 @@ input::placeholder {
 }
 
 /* HOME - Área de Pesquisa e Lista */
+
 .home-pesquisa {
   background-color: var(--bg-primary);
-  padding: 5px;
+  padding: 5px 35px;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   margin: 8px;
   border-radius: 12px;
   box-shadow: 3px 3px 5px black;
   height: 148px;
-
+  border: 1px solid var(--primary);
+  gap: 30px;
 }
 
 .home-pesquisa-input {
-  background-color: var(--bg-card);
+  background-color: #43516969;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -294,8 +306,7 @@ input::placeholder {
   border-radius: 7px;
   border: 1px solid var(--border-color);
   flex: 3;
-
-
+  min-width: 0;
 }
 
 .home-pesquisa-input-campo {
@@ -321,70 +332,132 @@ input::placeholder {
   background-color: var(--bg-header-botao);
 }
 
-.home-cards {
-  background-color: var(--bg-main);
-  padding: 40px 20px;
+.home-botoes {
+  margin-left: auto;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
 }
 
-/* Componente Card de Mangá */
+
+.home-cards {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 550px;
+    margin: 20px auto;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 20px;
+    background-color: #151f37;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 1px 8px 25px rgba(139, 92, 246, 0.15);
+}
+
+
+
+/* CONTAINER DOS CARDS */
+.container-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 20px auto;
+}
+
+/* COMPONENTE CARD DE MANGÁ */
+
+
+
+
 .card {
-  width: 280px;
+  width: 30rem;;
   background-color: var(--bg-card);
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-  padding: 16px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  padding: 20px;
   border: 1px solid var(--border-color);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: all 0.3s ease-in-out;
 }
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+  border-color: #DC4545;
 }
 
 .card-image-container {
-  height: 220px;
+  height: 400px;
   width: 100%;
-  border-radius: 8px;
+  border-radius: 6px;
   overflow: hidden;
+  background-color: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.2);
 }
 
 .card-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+    border-radius: 6px;
 }
 
+
 .card-content {
-  padding: 12px 0 0 0;
+  margin-top: 15px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 10px;
+  background-color: rgba(139, 92, 246, 0.08);
+  border-radius: 8px;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.card-content h3 {
+  color: #c4a5ff;
+  font-size: 25px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.card-content p {
+  font-size: 16px;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.card-content b {
+  color: white;
 }
 
 .card-button {
-  width: 100%;
-  height: 40px;
-  background-color: var(--accent);
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  margin-top: 15px;
-  transition: background-color 0.2s ease;
+    width: 100%;
+    padding: 10px;
+    background-color: #151f37;
+    color: #A78BFA;
+    border: 1px solid #8B5CF6;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
 }
 
 .card-button:hover {
-  background-color: var(--accent-hover);
+    background-color: #8B5CF6;
+    color: #FFFFFF;
 }
-
 
 /* ===== RODAPÉ CENTRAL GEEK ===== */
 
@@ -549,7 +622,7 @@ input::placeholder {
 
 
 .detalheManga-superior {
-  height: 400px;
+  height: 500px;
   width: 80%;
   background-color: #151f37;
   border: 1px solid var(--border-color);
@@ -605,10 +678,11 @@ input::placeholder {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border: 2px solid var(--primary);
 }
 
 .detalheManga-inferior {
-  height: 300px;
+  height: 100;
   width: 80%;
   background-color: #151f37;
   padding: 20px;
@@ -639,7 +713,7 @@ input::placeholder {
 }
 
 .botao-comprar {
-  width: 1000px;
+  width: 600px;
   height: 50px;
   background-color: var(--accent);
   color: #ffffff;
@@ -1136,4 +1210,414 @@ input::placeholder {
         opacity: 1;
         transform: scale(1);
     }
+}
+/*dropdownmenu*/
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-btn:hover {
+  background-color: #211a32;
+}
+
+
+
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: max-content;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background-color: #2c2459b3;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+  border: 2px solid rgb(14, 66, 177);
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  text-shadow: 2px 2px var(--bg-primary);
+  font-size: 14px;
+  color:#d9deffe0;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: system-ui;
+}
+
+.dropdown-item:hover {
+  background-color: var( --bg-header-botao);
+}
+/*MEUS MANGAS*/
+
+* {
+  box-sizing: border-box;
+}
+
+.MeusMangas-Superior {
+  height: 200px;
+  width: 80%;
+  max-width: 1200px;
+  padding: 25px 30px;
+  background-color: #151f37;
+  border: 1px solid var(--border-color);
+  box-shadow: 1px 8px 25px rgba(139, 92, 246, 0.15);
+  margin: 20px auto;
+  font-size: medium;
+  border-radius: 10px;
+}
+
+.MeusMangas-Superior h1 {
+    font-size: 40px;
+    font-weight: 700;
+    color: #F8FAFC;
+}
+
+.MeusMangas-Superior h1 span {
+    color: #8B5CF6;
+}
+
+.MeusMangas-Superior h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #C4B5FD;
+}
+
+.MeusMangas-Inferior {
+  height: auto;
+  min-height: 550px;
+  overflow: visible;
+  max-width: 1200px;
+  background-color: #151f37;
+  border: 1px solid var(--border-color);
+  box-shadow: 1px 8px 25px rgba(139, 92, 246, 0.15);
+  flex-wrap: wrap;
+  margin: 20px auto;
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-direction: row;
+  font-size: medium;
+  border-radius: 10px;
+}
+
+.MeuManga {
+  width: calc((100% - 40px) / 3);
+  height: auto;
+  padding: 20px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: 1px 8px 25px rgba(139, 92, 246, 0.15);
+  box-sizing: border-box;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.MeuManga-Imagem {
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 6px;
+    background-color: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.MeuManga-Imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+}
+
+.MeuManga:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+    border-color: #DC4545;
+}
+
+.MeuManga-Botao-Editar {
+  background-color: var(--accent);
+  width: 50%;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.MeuManga-Botao-Editar:hover {
+  background-color: #6D28D9;
+}
+
+.MeuManga-Botao-Excluir {
+  background-color: #DC4545;
+  width: 50%;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.MeuManga-Botao-Excluir:hover {
+  background-color: #C71515;
+}
+
+.MeuManga-Botao-Editar,
+.MeuManga-Botao-Excluir {
+  padding: 12px 22px;
+  font-size: 16px;
+  min-width: 100px;
+  border-radius: 8px;
+}
+
+.MeuManga-Botoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.MeuManga-Botao-Detalhes {
+    width: 100%;
+    padding: 10px;
+    background-color: #151f37;
+    color: #A78BFA;
+    border: 1px solid #8B5CF6;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.MeuManga-Botao-Detalhes:hover {
+    background-color: #8B5CF6;
+    color: #FFFFFF;
+}
+
+.MeuManga-Informacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    margin-top: 15px;
+    background-color: rgba(139, 92, 246, 0.08);
+    border-radius: 8px;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.MeuManga-Informacoes h3 {
+    color: #c4a5ff;
+    font-size: 25px;
+    margin-bottom: 8px;
+    align-self: center;
+    text-align: center;
+}
+
+.MeuManga-Informacoes p {
+    font-size: 16px;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+.MeuManga-Informacoes b {
+    color: white;
+}
+
+
+
+
+
+/* PÁGINA DE NEGOCIAÇÃO */
+
+.Negociar {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+}
+
+/* CABEÇALHO */
+
+.Negociar-Cabecalho {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto 35px;
+}
+
+.Negociar-Cabecalho h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.Negociar-Cabecalho p {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+/* CONTEÚDO */
+
+.Negociar-Conteudo {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* FORMULÁRIO */
+
+.Negociar-Formulario {
+    background-color: #151f37;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.Negociar-Formulario h2 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+/* CAMPOS */
+
+.Negociar-Campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.Negociar-Campo label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.Negociar-Campo input,
+.Negociar-Campo select,
+.Negociar-Campo textarea {
+    width: 100%;
+    padding: 13px;
+
+    background-color: #202c46;
+    color: white;
+
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.Negociar-Campo input:focus,
+.Negociar-Campo select:focus,
+.Negociar-Campo textarea:focus {
+    border-color: #8B5CF6;
+}
+
+.Negociar-Campo textarea {
+    resize: vertical;
+}
+
+/* RESUMO DO MANGÁ */
+
+.Negociar-Resumo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 18px;
+
+    background-color: #202c46;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+}
+
+.Negociar-Imagem img {
+    width: 100px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.Negociar-Informacoes h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.Negociar-Informacoes p {
+    color: #C4B5FD;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+/* BOTÕES */
+
+.Negociar-Acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.Negociar-Acoes button {
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.Negociar-Cancelar {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: white;
+}
+
+.Negociar-Publicar {
+    background-color: #8B5CF6;
+    border: 1px solid #8B5CF6;
+    color: white;
+}
+
+.Negociar-Publicar:hover {
+    background-color: #7C3AED;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .Negociar-Acoes {
+        flex-direction: column;
+    }
+
+    .Negociar-Acoes button {
+        width: 100%;
+    }
+
+    .Negociar-Cabecalho h1 {
+        font-size: 25px;
+    }
+
 }

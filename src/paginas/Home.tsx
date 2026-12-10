@@ -1,3 +1,4 @@
+
 import { useCallback, useContext, useEffect, useState } from "react";
 import Card from "../Componentes/cards";
 import "../Estilo/estilo.css";
@@ -17,15 +18,13 @@ function Home() {
     const login = useContext(UsuarioLogadoContext);
 
     const [searchParams] = useSearchParams();
-
     const pesquisa = searchParams.get("busca") || "";
 
     const FiltraManga = Cards.filter((item) =>
-        item.title.toLowerCase().includes(pesquisa.toLowerCase())
+        item.TITLE.toLowerCase().includes(pesquisa.toLowerCase())
     );
 
     const carregarCardsAsync = useCallback(async () => {
-
         try {
             setCarregando(true);
             setErro("");
@@ -34,7 +33,6 @@ function Home() {
             setCard(dados);
 
         } catch (error) {
-
             setErro(
                 error instanceof Error
                     ? error.message
@@ -42,10 +40,8 @@ function Home() {
             );
 
         } finally {
-
             setCarregando(false);
             setConsultaConcluida(true);
-
         }
 
     }, []);
@@ -55,24 +51,14 @@ function Home() {
     }, [carregarCardsAsync]);
 
     return (
-
         <div className="menu1">
-            {/* <button
-
-
-            <button
-                onClick={() => void carregarCardsAsync()}
-                disabled={carregando}
-            >
-                {carregando ? "Carregando..." : "Atualizar mangás"}
-            </button> */}
 
             {erro && <p role="alert">{erro}</p>}
 
+            {/* BOX QUE ENVOLVE TODOS OS CARDS */}
             <div className="home-cards">
-
-                {FiltraManga.map((item) => (
-                    <Card key={item.id} manga={item} />
+                {Cards.map((item) => (
+                    <Card key={item.ID} manga={item} />
                 ))}
 
             </div>
@@ -87,17 +73,19 @@ function Home() {
                     <p>Nenhum mangá encontrado na API.</p>
                 )}
 
-            
             {login?.id ? (
                 <div className="adicionar">
-                    {/* <button className="" onClick={() => {navigate("CadastrarManga"); }}>
-                       <img className="adicionar__img" src={adicionar} alt="adicionar manga" />
-                     </button> */}
-                    <button className="botao-com-div" onClick={() => { navigate("CadastrarManga"); }}>
+                    <button
+                        className="botao-com-div"
+                        onClick={() => {
+                            navigate("CadastrarManga");
+                        }}
+                    >
                         +
                     </button>
                 </div>
             ) : null}
+
             {pesquisa !== "" &&
                 FiltraManga.length === 0 &&
                 Cards.length > 0 && (

@@ -13,6 +13,9 @@ import Rodape from "./Componentes/Rodape.tsx";
 import { UsuarioLogadoProvider } from "./contexts/contextAuth.tsx";
 
 import { Perfil } from "./paginas/Perfil.tsx";
+import MeusMangas from "./paginas/MeusMangas.tsx";
+import Negociar from "./paginas/Negociar.tsx";
+
 function App() {
   return (
     <BrowserRouter>
@@ -28,9 +31,11 @@ function App() {
           <Route path="/CadastrarManga" element={<CadastrarManga />} />
           <Route path="/Login" element={<Login />} />
           <Route path="*" element={<NotFound />} />
-          <Route path="/detalhe-livro" element={<DetalheManga />} />
+          <Route path="/detalhes/:id" element={<DetalheManga />} />
           <Route path="/manga" element={<Manga />} />
           <Route path="/manga/:id" element={<Manga />} />
+          <Route path="/MeusMangas" element={<MeusMangas />} />
+          <Route path="/Negociar" element={<Negociar />} />
         </Routes>
 
 
