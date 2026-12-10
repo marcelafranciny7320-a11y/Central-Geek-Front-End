@@ -1275,3 +1275,186 @@ input::placeholder {
 .MeuManga-Informacoes b {
     color: white;
 }
+
+
+
+
+
+/* PÁGINA DE NEGOCIAÇÃO */
+
+.Negociar {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+}
+
+/* CABEÇALHO */
+
+.Negociar-Cabecalho {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto 35px;
+}
+
+.Negociar-Cabecalho h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.Negociar-Cabecalho p {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+/* CONTEÚDO */
+
+.Negociar-Conteudo {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* FORMULÁRIO */
+
+.Negociar-Formulario {
+    background-color: #151f37;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.Negociar-Formulario h2 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+/* CAMPOS */
+
+.Negociar-Campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.Negociar-Campo label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.Negociar-Campo input,
+.Negociar-Campo select,
+.Negociar-Campo textarea {
+    width: 100%;
+    padding: 13px;
+
+    background-color: #202c46;
+    color: white;
+
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.Negociar-Campo input:focus,
+.Negociar-Campo select:focus,
+.Negociar-Campo textarea:focus {
+    border-color: #8B5CF6;
+}
+
+.Negociar-Campo textarea {
+    resize: vertical;
+}
+
+/* RESUMO DO MANGÁ */
+
+.Negociar-Resumo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 18px;
+
+    background-color: #202c46;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+}
+
+.Negociar-Imagem img {
+    width: 100px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.Negociar-Informacoes h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.Negociar-Informacoes p {
+    color: #C4B5FD;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+/* BOTÕES */
+
+.Negociar-Acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.Negociar-Acoes button {
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.Negociar-Cancelar {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: white;
+}
+
+.Negociar-Publicar {
+    background-color: #8B5CF6;
+    border: 1px solid #8B5CF6;
+    color: white;
+}
+
+.Negociar-Publicar:hover {
+    background-color: #7C3AED;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .Negociar-Acoes {
+        flex-direction: column;
+    }
+
+    .Negociar-Acoes button {
+        width: 100%;
+    }
+
+    .Negociar-Cabecalho h1 {
+        font-size: 25px;
+    }
+
+}

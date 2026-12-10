@@ -35,7 +35,7 @@ function App() {
           <Route path="/manga" element={<Manga />} />
           <Route path="/manga/:id" element={<Manga />} />
           <Route path="/MeusMangas" element={<MeusMangas />} />
-          <Route path="/Negociar/:id" element={<Negociar />} />
+          <Route path="/Negociar" element={<Negociar />} />
         </Routes>
 
 
