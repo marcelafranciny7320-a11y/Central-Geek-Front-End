@@ -14,6 +14,7 @@ import { UsuarioLogadoProvider } from "./contexts/contextAuth.tsx";
 
 import { Perfil } from "./paginas/Perfil.tsx";
 import MeusMangas from "./paginas/MeusMangas.tsx";
+import Negociar from "./paginas/Negociar.tsx";
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
           <Route path="/manga" element={<Manga />} />
           <Route path="/manga/:id" element={<Manga />} />
           <Route path="/MeusMangas" element={<MeusMangas />} />
+          <Route path="/Negociar/:id" element={<Negociar />} />
         </Routes>
 
 
