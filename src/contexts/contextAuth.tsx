@@ -60,7 +60,7 @@ export const UsuarioLogadoProvider = ({ children }: { children: ReactNode }) => 
         setAvatarUrl(usuario.AVATAR_URL ?? "");
         setCity(usuario.CITY ?? "");
         setState(usuario.STATE ?? "");
-        setState(usuario.PHONE_NUMBER);
+        setPhoneNumber(usuario.PHONE_NUMBER ?? "");
     };
 
     return(
