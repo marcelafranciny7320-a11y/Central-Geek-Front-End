@@ -14,14 +14,12 @@ export function Dropdown() {
   const items = [
     "Perfil",
     "Meus Mangás",
-    "Minhas Negociações",
     "Sair"
   ];
 
   const rotas: Record<string, string> = {
   "Perfil": "/Perfil/editar",
   "Meus Mangás": "/MeusMangas",
-  "Minhas Negociações": "/MinhasNegociacoes",
   "Sair": "/"
 };
 
