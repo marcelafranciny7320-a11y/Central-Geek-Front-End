@@ -1,5 +1,38 @@
+import { useNavigate } from "react-router-dom";
+import { useContext, useEffect, useState } from "react";
+import { listarMeusMangas, type MangaDTO } from "../api";
+import { UsuarioLogadoContext } from "../contexts/contextAuth";
 
 function Negociar() {
+    const navigate = useNavigate();
+
+    const login = useContext(UsuarioLogadoContext);
+
+    const [mangas, setMangas] = useState<MangaDTO[]>([]);
+    const [mangaSelecionadoId, setMangaSelecionadoId] = useState("");
+
+    useEffect(() => {
+
+        async function carregarMangas() {
+
+            if (!login?.id) return;
+
+            try {
+                const dados = await listarMeusMangas(login.id) || [];
+                setMangas(dados);
+
+            } catch (erro) {
+                console.error("Erro ao carregar mangás:", erro);
+            }
+        }
+
+        carregarMangas();
+
+    }, [login?.id]);
+
+    const mangaSelecionado = mangas.find(
+        manga => manga.ID === mangaSelecionadoId
+    );
 
     return (
         <div className="Negociar">
@@ -12,10 +45,8 @@ function Negociar() {
                 </p>
             </div>
 
-            {/* CONTEÚDO */}
             <div className="Negociar-Conteudo">
 
-                {/* FORMULÁRIO */}
                 <div className="Negociar-Formulario">
 
                     <h2>Informações do mangá</h2>
@@ -24,34 +55,48 @@ function Negociar() {
 
                         <label>Selecione um mangá da sua coleção</label>
 
-                        <select>
-                            <option>Escolha um mangá</option>
-                            <option>Naruto - Volume 01</option>
-                            <option>One Piece - Volume 02</option>
+                        <select
+                            value={mangaSelecionadoId}
+                            onChange={(e) => setMangaSelecionadoId(e.target.value)}
+                        >
+                            <option value="">Escolha um mangá</option>
+
+                            {mangas.map((manga) => (
+                                <option key={manga.ID} value={manga.ID}>
+                                    {manga.TITLE} - Volume {manga.VOLUME_NUMBER}
+                                </option>
+                            ))}
+
                         </select>
 
                     </div>
 
-                    <div className="Negociar-Resumo">
+                    {mangaSelecionado && (
 
-                        <div className="Negociar-Imagem">
-                            <img
-                                src="https://placehold.co/120x170"
-                                alt="Capa do mangá"
-                            />
+                        <div className="Negociar-Resumo">
+
+                            <div className="Negociar-Imagem">
+                                <img
+                                    src={mangaSelecionado.COVER_IMAGE_URL}
+                                    alt={`Capa do mangá ${mangaSelecionado.TITLE}`}
+                                />
+                            </div>
+
+                            <div className="Negociar-Informacoes">
+
+                                <h3>{mangaSelecionado.TITLE}</h3>
+
+                                <p>
+                                    Volume {mangaSelecionado.VOLUME_NUMBER}
+                                </p>
+
+                                <p>{mangaSelecionado.AUTHOR}</p>
+
+                            </div>
+
                         </div>
 
-                        <div className="Negociar-Informacoes">
-
-                            <h3>Nome do mangá</h3>
-
-                            <p>Volume 01</p>
-
-                            <p>Autor do mangá</p>
-
-                        </div>
-
-                    </div>
+                    )}
 
                     <div className="Negociar-Campo">
 
@@ -92,9 +137,35 @@ function Negociar() {
 
                     </div>
 
+                                   
+                    <div className="Negociar-Campo">
+
+                        <label>Cidade</label>
+
+                        <input
+                            type="text"
+                            value={login?.city || "Cidade não cadastrada"}
+                            readOnly
+                        />
+
+                    </div>
+
+                    <div className="Negociar-Campo">
+
+                        <label>Estado</label>
+
+                        <input
+                            type="text"
+                            value={login?.state || "Estado não cadastrado"}
+                            readOnly
+                        />
+
+                    </div>
+
+
                     <div className="Negociar-Acoes">
 
-                        <button className="Negociar-Cancelar">
+                        <button onClick={() => navigate("/MeusMangas")} className="Negociar-Cancelar">
                             Cancelar
                         </button>
 
