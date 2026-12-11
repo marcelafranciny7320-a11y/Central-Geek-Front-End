@@ -14,7 +14,7 @@ function Rodape() {
 
         {/* Coluna 1: Sobre */}
         <div className="rodape-coluna1">
-          <img src={logo} width="400px" height="400px"/> 
+          <img src={logo} width="260px" height="180px"/> 
           <h3 className="rodape-logo">
             Central Geek
           </h3>
