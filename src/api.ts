@@ -16,6 +16,7 @@ export interface MangaDTO {
     COVER_IMAGE_URL: string;
     USE_CONDITION: string;
     OWNER_ID: string;
+    OWNER: ProprietarioMangaDTO;
     NOTES: string;
 }
 
@@ -46,6 +47,14 @@ interface RespostaMangaPorId {
 export interface RespostaCadastroManga {
     message: string;
     manga: string;
+}
+
+export interface ProprietarioMangaDTO {
+    ID: string;
+    EMAIL: string;
+    DISPLAY_NAME: string;
+    PHONE_NUMBER: string;
+    AVATAR_URL?: string;
 }
 
 // Tipos de usuários
@@ -142,6 +151,7 @@ export async function buscarMangaPorId(id: string): Promise<MangaDTO> {
 
     return resposta.manga;
 }
+
 export async function listarMeusMangas(id: string): Promise<MangaDTO[]> {
     const resposta = await requisicaoAPI<RespostaListaMangas>(`/mangas/usuario/${id}`);
 

@@ -8,7 +8,7 @@ import Home from "./paginas/Home";
 import NotFound from "./paginas/NotFound";
 import DetalheManga from "./paginas/DetalheManga";
 import Cabecalho from "./Componentes/Cabecalho";
-import Manga from "./paginas/Manga";
+import Manga from "./paginas/DetalheManga";
 import Rodape from "./Componentes/Rodape.tsx";
 import { UsuarioLogadoProvider } from "./contexts/contextAuth.tsx";
 
