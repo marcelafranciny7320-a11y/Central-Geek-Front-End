@@ -16,6 +16,7 @@ export interface MangaDTO {
     COVER_IMAGE_URL: string;
     USE_CONDITION: string;
     OWNER_ID: string;
+    OWNER?: { ID: string }; 
     NOTES: string;
 }
 
@@ -31,6 +32,20 @@ export interface CriarMangaDTO {
     USE_CONDITION: string;
     OWNER_ID: string;
     NOTES: string;
+}
+
+export interface AlteraMangaDTO {
+    TITLE?: string;
+    VOLUME_NUMBER?: number;
+    ISBN?: string;
+    AUTHOR?: string;
+    PUBLISHER?: string;
+    GENRE?: string;
+    SYNOPSIS?: string;
+    COVER_IMAGE_URL?: string;
+    USE_CONDITION?: string;
+    OWNER_ID?: string;
+    NOTES?: string;
 }
 
 interface RespostaListaMangas {
@@ -54,7 +69,7 @@ export interface UsuarioDTO {
     ID?: string;
     EMAIL: string;
     USERNAME: string;
-    PASSWORDHASH: string;
+    PASSWORDHASH?: string;
     DISPLAY_NAME: string;
     BIO?: string;
     AVATAR_URL?: string;
@@ -63,19 +78,20 @@ export interface UsuarioDTO {
     PHONE_NUMBER: string; 
 }
 
-export interface alteraUsuarioDTO{
-    USERNAME: string;
-    DISPLAY_NAME: string;
-    EMAIL: string;
-    AVATAR_URL: string;
-    BIO: string;
-    CITY: string;
-    STATE: string,
-    PHONE_NUMBER: string;
+export interface alteraUsuarioDTO {
+    USERNAME?: string;
+    DISPLAY_NAME?: string;
+    EMAIL?: string;
+    AVATAR_URL?: string;
+    BIO?: string;
+    CITY?: string;
+    STATE?: string;
+    PHONE_NUMBER?: string;
 }
 
 export interface RespostaLogin {
-    usuario: UsuarioDTO;
+    message: string;
+    usuario: UsuarioDTO | null;
 }
 
 export interface LoginDTO {
@@ -105,11 +121,20 @@ async function requisicaoAPI<T>(
     });
 
     if (!resposta.ok) {
-        const mensagem = await resposta.text();
+        const texto = await resposta.text();
 
-        throw new Error(
-            mensagem || `Erro na API: ${resposta.status}`
-        );
+        try {
+            const corpo = JSON.parse(texto);
+            const mensagem = Array.isArray(corpo.message)
+                ? corpo.message.join("\n")
+                : corpo.message;
+            throw new Error(mensagem || `Erro na API: ${resposta.status}`);
+        } catch (error) {
+            if (error instanceof Error) {
+                throw error;
+            }
+            throw new Error(texto || `Erro na API: ${resposta.status}`);
+        }
     }
 
     if (resposta.status === 204) {
@@ -130,7 +155,7 @@ async function requisicaoAPI<T>(
 export async function listarMangas(): Promise<MangaDTO[]> {
     const resposta = await requisicaoAPI<RespostaListaMangas>("/mangas");
 
-    return resposta.mangas;
+    return resposta.mangas.map(normalizarManga);
 }
 
 export async function buscarMangaPorId(id: string): Promise<MangaDTO> {
@@ -140,27 +165,44 @@ export async function buscarMangaPorId(id: string): Promise<MangaDTO> {
         throw new Error(resposta.message || "Mangá não encontrado.");
     }
 
-    return resposta.manga;
+    return normalizarManga(resposta.manga);
 }
 export async function listarMeusMangas(id: string): Promise<MangaDTO[]> {
     const resposta = await requisicaoAPI<RespostaListaMangas>(`/mangas/usuario/${id}`);
 
-    return resposta.mangas;
+    return resposta.mangas.map(normalizarManga);
 }
 
-export async function cadastrarManga(dados: CriarMangaDTO) {
-    return await requisicaoAPI<RespostaCadastroManga>(
-        "/mangas",
-        "POST",
-        dados
-    );
+export async function cadastrarManga(dados: Partial<CriarMangaDTO>, coverImageUrl: File | null = null) {
+    const formData = new FormData();
+
+    Object.entries(dados).forEach(([campo, valor]) => {
+        if (valor !== undefined && valor !== null) {
+            formData.append(campo, String(valor));
+        }
+    });
+
+    if (coverImageUrl) {
+        formData.append("coverImageUrl", coverImageUrl, coverImageUrl.name);
+    }
+
+    return await requisicaoAPI<unknown>("/mangas", "POST", formData);
 }
 
-export async function atualizarManga(
-    id: string,
-    dados: Partial<CriarMangaDTO>
-) {
-    return await requisicaoAPI<unknown>(`/mangas/${id}`, "PUT", dados);
+export async function atualizarManga(id: string, dados: Partial<AlteraMangaDTO>, coverImageUrl: File | null) {
+    const formData = new FormData();
+
+    Object.entries(dados).forEach(([campo, valor]) => {
+        if (valor !== undefined && valor !== null) {
+            formData.append(campo, String(valor));
+        }
+    });
+
+    if (coverImageUrl) {
+        formData.append("coverImageUrl", coverImageUrl, coverImageUrl.name);
+    }
+
+    return await requisicaoAPI<RespostaAtualizacaoManga>(`/mangas/${id}`, "PUT", formData);
 }
 
 export async function excluirManga(id: string) {
@@ -169,22 +211,11 @@ export async function excluirManga(id: string) {
 
 // USUÁRIOS
 
-export async function cadastrarUsuario(dados: UsuarioDTO) {
-    return await requisicaoAPI<unknown>("/usuarios", "POST", dados);
-}
-
-export async function loginUsuario(dados: LoginDTO) {
-    const retorno = await requisicaoAPI<RespostaLogin>("/usuarios/login", "POST", dados);
-    return retorno.usuario
-}
-
-export async function atualizarUsuario(id: string, dados: Partial<alteraUsuarioDTO>, avatarFile: File | null) {
+export async function cadastrarUsuario(dados: UsuarioDTO, avatarFile: File | null = null) {
     const formData = new FormData();
 
-    formData.append("dados", JSON.stringify(dados));
-
     Object.entries(dados).forEach(([campo, valor]) => {
-        if (valor !== undefined && valor !== null) {
+        if (campo !== "ID" && campo !== "AVATAR_URL" && valor !== undefined && valor !== null) {
             formData.append(campo, String(valor));
         }
     });
@@ -193,7 +224,36 @@ export async function atualizarUsuario(id: string, dados: Partial<alteraUsuarioD
         formData.append("avatarFile", avatarFile, avatarFile.name);
     }
 
-    return await requisicaoAPI<unknown>(`/usuarios/${id}`, "PUT", formData);
+    return await requisicaoAPI<unknown>("/usuarios", "POST", formData);
+}
+
+export async function loginUsuario(dados: LoginDTO): Promise<UsuarioDTO> {
+    const retorno = await requisicaoAPI<RespostaLogin>("/usuarios/login", "POST", dados);
+
+    if (!retorno.usuario) {
+        throw new Error(retorno.message || "Email ou senha incorretos.");
+    }
+
+    return {
+        ...retorno.usuario,
+        AVATAR_URL: resolverUrlArquivo(retorno.usuario.AVATAR_URL),
+    };
+}
+
+export async function atualizarUsuario(id: string, dados: Partial<alteraUsuarioDTO>, avatarFile: File | null) {
+    const formData = new FormData();
+
+    Object.entries(dados).forEach(([campo, valor]) => {
+        if (campo !== "AVATAR_URL" && valor !== undefined && valor !== null) {
+            formData.append(campo, String(valor));
+        }
+    });
+
+    if (avatarFile) {
+        formData.append("avatarFile", avatarFile, avatarFile.name);
+    }
+
+    return await requisicaoAPI<RespostaAtualizacaoUsuario>(`/usuarios/${id}`, "PUT", formData);
 }
 
 // NEGOCIAÇÕES
@@ -204,4 +264,38 @@ export async function listarNegociacoes<T = unknown>() {
 
 export async function criarNegociacao<T = unknown>(dados: unknown) {
     return await requisicaoAPI<T>("/negociacoes", "POST", dados);
+}
+
+// Normalização de URLs
+
+export function resolverUrlArquivo(url?: string): string {
+    if (!url) return "";
+
+    if (/^(https?:|data:|blob:)\/\//.test(url) || url.startsWith("data:") || url.startsWith("blob:")) {
+        return url;
+    }
+
+    return `${API_URL}${url.startsWith("/") ? "" : "/"}${url}`;
+}
+
+function normalizarManga(manga: MangaDTO): MangaDTO {
+    return {
+        ...manga,
+        COVER_IMAGE_URL: resolverUrlArquivo(manga.COVER_IMAGE_URL),
+        OWNER_ID: manga.OWNER_ID ?? manga.OWNER?.ID ?? "",
+    };
+}
+
+// Respostas de Atualização
+
+export interface RespostaAtualizacaoUsuario {
+    id: string;
+    avatarUrl?: string;
+    message: string;
+}
+
+export interface RespostaAtualizacaoManga {
+    id: string;
+    coverImageUrl?: string;
+    message: string;
 }

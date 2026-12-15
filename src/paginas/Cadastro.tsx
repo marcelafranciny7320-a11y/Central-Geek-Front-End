@@ -1,4 +1,3 @@
-
 import { useState, type FormEvent } from "react";
 import { cadastrarUsuario } from "../api";
 
@@ -27,12 +26,10 @@ function Cadastro() {
                 EMAIL: email,
                 PASSWORDHASH: senha,
                 BIO: biografia,
-                AVATAR_URL: avatarFile ? URL.createObjectURL(avatarFile) : undefined,
                 CITY: cidade,
                 STATE: estado,
                 PHONE_NUMBER: telefone,
-
-            });
+            }, avatarFile);
 
             setMensagem("Cadastro realizado com sucesso!");
             setNome("");

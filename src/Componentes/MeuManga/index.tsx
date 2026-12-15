@@ -1,5 +1,6 @@
 
 import type { MangaDTO } from "../../api";
+import { Link } from "react-router-dom";
 
 type Props = {
     manga: MangaDTO;
@@ -29,9 +30,9 @@ function MeuManga({ manga }: Props) {
             <br />
 
             <div className="MeuManga-Botoes">
-                <button className="MeuManga-Botao-Editar">
+                <Link className="MeuManga-Botao-Editar" to={`/mangas/${manga.ID}/editar`}>
                     Editar
-                </button>
+                </Link>
 
                 <button className="MeuManga-Botao-Excluir">
                     Excluir

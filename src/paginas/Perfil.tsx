@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
-import { atualizarUsuario, type alteraUsuarioDTO } from '../api';
+import { atualizarUsuario, resolverUrlArquivo, type alteraUsuarioDTO } from '../api';
 import { UsuarioLogadoContext } from '../contexts/contextAuth';
 
 interface UserProfile {
@@ -22,7 +22,7 @@ export function Perfil() {
         USERNAME: login?.username ?? '',
         DISPLAY_NAME: login?.displayName ?? login?.username ?? '',
         EMAIL: login?.email ?? '',
-        AVATAR_URL: login?.avatarUrl ?? '',
+        AVATAR_URL: login?.avatarUrl ?? AVATAR_PADRAO,
         BIO: login?.bio ?? '',
         CITY: login?.city ?? '',
         STATE: login?.state ?? '',
@@ -86,13 +86,19 @@ export function Perfil() {
         const dados: Partial<alteraUsuarioDTO> = { ...profile };
 
         try {
-            await atualizarUsuario(login.id, dados, avatarFile);
+            const retorno = await atualizarUsuario(login.id, dados, avatarFile);
+
+            const novaAvatarUrl = retorno.avatarUrl
+                ? resolverUrlArquivo(retorno.avatarUrl)
+                : profile.AVATAR_URL;
 
             login.setUsername(profile.USERNAME);
             login.setDisplayName(profile.DISPLAY_NAME);
             login.setEmail(profile.EMAIL);
             login.setBio(profile.BIO);
-            login.setAvatarUrl(avatarPreview.startsWith('blob:') ? login.avatarUrl : profile.AVATAR_URL);
+            login.setAvatarUrl(novaAvatarUrl);
+            setAvatarPreview(novaAvatarUrl);
+            setProfile((anterior) => ({ ...anterior, AVATAR_URL: novaAvatarUrl }));
             login.setCity(profile.CITY);
             login.setState(profile.STATE);
             login.setPhoneNumber(profile.PHONE_NUMBER);
@@ -121,7 +127,7 @@ export function Perfil() {
             <form onSubmit={handleSubmit} className='perfil-form'>
                 <div className='avatar-section'>
                     <img
-                        src={avatarPreview || AVATAR_PADRAO}
+                        src={avatarPreview}
                         alt={`Foto de ${profile.DISPLAY_NAME || profile.USERNAME}`}
                         className='perfil-avatar-preview'
                     />

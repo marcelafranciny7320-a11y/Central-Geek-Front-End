@@ -14,6 +14,7 @@ import { UsuarioLogadoProvider } from "./contexts/contextAuth.tsx";
 
 import { Perfil } from "./paginas/Perfil.tsx";
 import MeusMangas from "./paginas/MeusMangas.tsx";
+import EditarManga from "./paginas/EditarManga";
 {/*import Negociar from "./paginas/Negociar.tsx";*/}
 {/*import MinhasNegociacoes from "./paginas/MinhasNegociaçoes.tsx";*/}
 
@@ -30,6 +31,7 @@ function App() {
           <Route path="/Cadastro" element={<Cadastro />} />
           <Route path="/Perfil/editar" element={<Perfil />} />
           <Route path="/CadastrarManga" element={<CadastrarManga />} />
+          <Route path="/mangas/:id/editar" element={<EditarManga />} />
           <Route path="/Login" element={<Login />} />
           <Route path="*" element={<NotFound />} />
           <Route path="/detalhes/:id" element={<DetalheManga />} />

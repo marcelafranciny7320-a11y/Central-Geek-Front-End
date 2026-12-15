@@ -4,7 +4,6 @@ import { UsuarioLogadoContext } from "../../contexts/contextAuth";
 
 import { Link, useSearchParams, useLocation } from "react-router-dom";
 import logo from "../../assets/logo.png";
-import carrinho from "../../assets/carrinho.png";
 import { Dropdown } from "../menuzinho";
 
 
