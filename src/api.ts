@@ -16,6 +16,7 @@ export interface MangaDTO {
     COVER_IMAGE_URL: string;
     USE_CONDITION: string;
     OWNER_ID: string;
+    OWNER: ProprietarioMangaDTO;
     NOTES: string;
 }
 
@@ -48,6 +49,14 @@ export interface RespostaCadastroManga {
     manga: string;
 }
 
+export interface ProprietarioMangaDTO {
+    ID: string;
+    EMAIL: string;
+    DISPLAY_NAME: string;
+    PHONE_NUMBER: string;
+    AVATAR_URL?: string;
+}
+
 // Tipos de usuários
 
 export interface UsuarioDTO {
@@ -60,8 +69,18 @@ export interface UsuarioDTO {
     AVATAR_URL?: string;
     CITY?: string;
     STATE?: string;
+    PHONE_NUMBER: string; 
+}
+
+export interface alteraUsuarioDTO{
+    USERNAME: string;
+    DISPLAY_NAME: string;
+    EMAIL: string;
+    AVATAR_URL: string;
+    BIO: string;
+    CITY: string;
+    STATE: string,
     PHONE_NUMBER: string;
-    
 }
 
 export interface RespostaLogin {
@@ -80,16 +99,18 @@ async function requisicaoAPI<T>(
     metodo: string = "GET",
     dados?: unknown
 ): Promise<T> {
+    const isFormData = typeof FormData !== "undefined" && dados instanceof FormData;
+
     const resposta = await fetch(`${API_URL}${endpoint}`, {
-    method: metodo,
-    headers: {
+        method: metodo,
+        headers: {
+            ...(dados !== undefined && !isFormData
+                ? { "Content-Type": "application/json" }
+                : {}),
+        },
         ...(dados !== undefined
-            ? { "Content-Type": "application/json" }
+            ? { body: isFormData ? dados : JSON.stringify(dados) }
             : {}),
-    },
-    ...(dados !== undefined
-        ? { body: JSON.stringify(dados) }
-        : {}),
     });
 
     if (!resposta.ok) {
@@ -130,35 +151,36 @@ export async function buscarMangaPorId(id: string): Promise<MangaDTO> {
 
     return resposta.manga;
 }
+
 export async function listarMeusMangas(id: string): Promise<MangaDTO[]> {
     const resposta = await requisicaoAPI<RespostaListaMangas>(`/mangas/usuario/${id}`);
 
     return resposta.mangas;
 }
 
-export function cadastrarManga(dados: CriarMangaDTO) {
-    return requisicaoAPI<RespostaCadastroManga>(
+export async function cadastrarManga(dados: CriarMangaDTO) {
+    return await requisicaoAPI<RespostaCadastroManga>(
         "/mangas",
         "POST",
         dados
     );
 }
 
-export function atualizarManga(
+export async function atualizarManga(
     id: string,
     dados: Partial<CriarMangaDTO>
 ) {
-    return requisicaoAPI<unknown>(`/mangas/${id}`, "PUT", dados);
+    return await requisicaoAPI<unknown>(`/mangas/${id}`, "PUT", dados);
 }
 
-export function excluirManga(id: string) {
-    return requisicaoAPI<void>(`/mangas/${id}`, "DELETE");
+export async function excluirManga(id: string) {
+    return await requisicaoAPI<void>(`/mangas/${id}`, "DELETE");
 }
 
 // USUÁRIOS
 
-export function cadastrarUsuario(dados: UsuarioDTO) {
-    return requisicaoAPI<unknown>("/usuarios", "POST", dados);
+export async function cadastrarUsuario(dados: UsuarioDTO) {
+    return await requisicaoAPI<unknown>("/usuarios", "POST", dados);
 }
 
 export async function loginUsuario(dados: LoginDTO) {
@@ -166,12 +188,30 @@ export async function loginUsuario(dados: LoginDTO) {
     return retorno.usuario
 }
 
-// NEGOCIAÇÕES
+export async function atualizarUsuario(id: string, dados: Partial<alteraUsuarioDTO>, avatarFile: File | null) {
+    const formData = new FormData();
 
-export function listarNegociacoes<T = unknown>() {
-    return requisicaoAPI<T>("/negociacoes");
+    formData.append("dados", JSON.stringify(dados));
+
+    Object.entries(dados).forEach(([campo, valor]) => {
+        if (valor !== undefined && valor !== null) {
+            formData.append(campo, String(valor));
+        }
+    });
+
+    if (avatarFile) {
+        formData.append("avatarFile", avatarFile, avatarFile.name);
+    }
+
+    return await requisicaoAPI<unknown>(`/usuarios/${id}`, "PUT", formData);
 }
 
-export function criarNegociacao<T = unknown>(dados: unknown) {
-    return requisicaoAPI<T>("/negociacoes", "POST", dados);
+// NEGOCIAÇÕES
+
+export async function listarNegociacoes<T = unknown>() {
+    return await requisicaoAPI<T>("/negociacoes");
+}
+
+export async function criarNegociacao<T = unknown>(dados: unknown) {
+    return await requisicaoAPI<T>("/negociacoes", "POST", dados);
 }

@@ -8,7 +8,7 @@ function Cadastro() {
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
     const [biografia, setBiografia] = useState("");
-    const [avatar, setAvatar] = useState("");
+    const [avatarFile, setAvatarFile] = useState<File | null>(null);
     const [cidade, setCidade] = useState("");
     const [estado, setEstado] = useState("");
     const [telefone, setTelefone] = useState("");
@@ -27,7 +27,7 @@ function Cadastro() {
                 EMAIL: email,
                 PASSWORDHASH: senha,
                 BIO: biografia,
-                AVATAR_URL: avatar,
+                AVATAR_URL: avatarFile ? URL.createObjectURL(avatarFile) : undefined,
                 CITY: cidade,
                 STATE: estado,
                 PHONE_NUMBER: telefone,
@@ -119,9 +119,8 @@ function Cadastro() {
             <label htmlFor="avatar">Avatar:</label>
             <input
                 id="avatar"
-                type="text"
-                value={avatar}
-                onChange={(e) => setAvatar(e.target.value)}
+                type="file"
+                onChange={(e) => setAvatarFile(e.target.files?.[0] || null)}
                 placeholder="Coloque seu avatar"
                 required
             />
