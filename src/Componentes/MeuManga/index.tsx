@@ -1,11 +1,48 @@
 
-import type { MangaDTO } from "../../api";
+import { useNavigate } from "react-router-dom";
+import { excluirManga as excluirMangaAPI, type MangaDTO } from "../../api";
 
 type Props = {
     manga: MangaDTO;
 };
 
 function MeuManga({ manga }: Props) {
+    const navigate = useNavigate();
+
+    async function handleExcluirManga(mangaId: string) {
+        const confirmar = window.confirm(
+            "Tem certeza que deseja excluir este mangá?"
+        );
+
+        if (!confirmar) return;
+
+        try {
+            await excluirMangaAPI(mangaId);
+
+            alert("Mangá excluído com sucesso!");
+
+            // navigate("/MeusMangas");
+
+        } catch (error) {
+            console.error("Erro ao excluir o mangá:", error);
+
+            alert(
+                "Ocorreu um erro ao excluir o mangá. Por favor, tente novamente."
+            );
+        }
+    }
+
+
+    function useNavigate(){
+
+    }
+
+    function editarManga(mangaId: string) {
+        // navigate();
+    }
+
+
+
 
     return (
         <div className="MeuManga">
@@ -33,7 +70,10 @@ function MeuManga({ manga }: Props) {
                     Editar
                 </button>
 
-                <button className="MeuManga-Botao-Excluir">
+                <button
+                    onClick={() => handleExcluirManga(manga.ID)}
+                    className="MeuManga-Botao-Excluir"
+                >
                     Excluir
                 </button>
             </div>

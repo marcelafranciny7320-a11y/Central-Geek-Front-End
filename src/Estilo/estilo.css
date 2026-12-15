@@ -1227,7 +1227,7 @@ input::placeholder {
 .dropdown-menu {
   position: absolute;
   top: calc(100% + 6px);
-  left: -30px;
+  left: -10px;
   min-width: max-content;
   margin: 0;
   padding: 6px 0;
