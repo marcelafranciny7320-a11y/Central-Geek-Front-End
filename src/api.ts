@@ -1,5 +1,5 @@
 const API_URL = (
-    import.meta.env.VITE_API_URL || "http://localhost:3000"
+    import.meta.env.VITE_API_URL || "https://central-geek-back-end.onrender.com"
 ).replace(/\/$/, "");
 
 // Tipos dos mangás
