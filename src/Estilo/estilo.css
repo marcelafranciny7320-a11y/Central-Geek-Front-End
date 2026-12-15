@@ -1128,46 +1128,77 @@ a.MeuManga-Botao-Editar {
 /* =========================================
    MODAL DE CONTATO DO PROPRIETÁRIO
    ========================================= */
+
 .modal-contato-overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(10, 14, 23, 0.78);
-    backdrop-filter: blur(4px);
+    z-index: 1000;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
-    z-index: 1000;
+
+    padding: 16px;
+    background-color: rgba(10, 14, 23, 0.78);
+    backdrop-filter: blur(4px);
+
     animation: fadeInModal 0.2s ease-out;
 }
 
 .modal-contato-box {
-    box-sizing: border-box;
     position: relative;
     width: 100%;
     max-width: 460px;
+    box-sizing: border-box;
+
+    padding: 30px;
+    color: #ffffff;
+
     background-color: #1e2536;
     border: 1px solid #2e374d;
     border-radius: 14px;
-    padding: 2rem;
-    color: #ffffff;
+
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
+/* Título e subtítulo */
+
+.modal-contato-box h2 {
+    margin: 0 35px 8px 0;
+
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.modal-contato-subtitulo {
+    margin: 0 0 25px;
+
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Botão fechar */
+
 .modal-contato-fechar {
     position: absolute;
-    top: 1.25rem;
-    right: 1.25rem;
-    background: transparent;
-    border: none;
-    color: #9ca3af;
-    cursor: pointer;
-    padding: 4px;
-    border-radius: 6px;
+    top: 18px;
+    right: 18px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: color 0.2s, background-color 0.2s;
+
+    padding: 5px;
+
+    color: #9ca3af;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+    transition: 0.2s;
 }
 
 .modal-contato-fechar:hover {
@@ -1175,72 +1206,76 @@ a.MeuManga-Botao-Editar {
     background-color: rgba(255, 255, 255, 0.08);
 }
 
-.modal-contato-box h2 {
-    font-size: 1.35rem;
-    font-weight: 700;
-    margin: 0 0 0.4rem 0;
-    color: #ffffff;
-}
-
-.modal-contato-subtitulo {
-    font-size: 0.9rem;
-    color: #cbd5e1;
-    margin: 0 0 1.5rem 0;
-}
+/* Informações do proprietário */
 
 .modal-contato-usuario {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
+    gap: 14px;
+
+    margin-bottom: 25px;
 }
 
 .modal-contato-avatar {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background-color: #3a445c;
-    color: #e2e8f0;
-    font-weight: 600;
-    font-size: 1.05rem;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
+    width: 50px;
+    height: 50px;
+
+    color: #e2e8f0;
+    background-color: #3a445c;
+    border-radius: 50%;
+
+    font-size: 1.05rem;
+    font-weight: 600;
 }
 
 .modal-contato-dados {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 5px;
+    min-width: 0;
 }
 
 .modal-contato-dados strong {
-    font-size: 1rem;
     color: #ffffff;
+    font-size: 1rem;
 }
 
 .modal-contato-dados span {
-    font-size: 0.92rem;
     color: #cbd5e1;
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
 }
+
+/* Botão WhatsApp */
 
 .btn-modal-whatsapp {
     box-sizing: border-box;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
+    gap: 10px;
+
     width: 100%;
-    padding: 0.85rem 1rem;
-    background-color: #25d366;
+    min-height: 49px;
+    padding: 12px 16px;
+
+    margin-bottom: 13px;
+
     color: #ffffff;
-    font-weight: 600;
-    font-size: 0.98rem;
+    background-color: #25d366;
     border-radius: 8px;
+
+    font-size: 0.98rem;
+    font-weight: 600;
     text-decoration: none;
+
     transition: background-color 0.2s, transform 0.1s;
-    margin-bottom: 0.85rem;
 }
 
 .btn-modal-whatsapp:hover {
@@ -1251,43 +1286,87 @@ a.MeuManga-Botao-Editar {
     transform: scale(0.99);
 }
 
+/* Organização dos botões secundários */
+
 .modal-contato-acoes {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
 }
 
 .btn-modal-secundario {
+    box-sizing: border-box;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
-    padding: 0.7rem 0.85rem;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+
+    color: #f1f5f9;
     background-color: #2f384d;
     border: 1px solid #404b66;
     border-radius: 8px;
-    color: #f1f5f9;
+
     font-size: 0.88rem;
     font-weight: 500;
-    cursor: pointer;
+    text-align: center;
     text-decoration: none;
-    transition: background-color 0.2s;
+
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
 .btn-modal-secundario:hover {
     background-color: #3b465e;
+    border-color: #64748b;
 }
+
+/* Enviar e-mail ocupa a linha inteira */
+
+.modal-contato-acoes > :last-child {
+    grid-column: 1 / -1;
+}
+
+/* Animação */
 
 @keyframes fadeInModal {
     from {
         opacity: 0;
         transform: scale(0.96);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
     }
 }
+
+/* Responsividade */
+
+@media (max-width: 480px) {
+    .modal-contato-box {
+        padding: 24px 20px;
+    }
+
+    .modal-contato-box h2 {
+        font-size: 1.2rem;
+    }
+
+    .modal-contato-acoes {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-contato-acoes > :last-child {
+        grid-column: auto;
+    }
+}
+
+
+
 /*dropdownmenu*/
 .dropdown {
   position: relative;
@@ -1304,7 +1383,7 @@ a.MeuManga-Botao-Editar {
 .dropdown-menu {
   position: absolute;
   top: calc(100% + 6px);
-  left: -30px;
+  left: -10px;
   min-width: max-content;
   margin: 0;
   padding: 6px 0;

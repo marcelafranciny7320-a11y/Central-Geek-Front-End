@@ -63,6 +63,14 @@ export interface RespostaCadastroManga {
     manga: string;
 }
 
+export interface ProprietarioMangaDTO {
+    ID: string;
+    EMAIL: string;
+    DISPLAY_NAME: string;
+    PHONE_NUMBER: string;
+    AVATAR_URL?: string;
+}
+
 // Tipos de usuários
 
 export interface UsuarioDTO {
@@ -167,6 +175,7 @@ export async function buscarMangaPorId(id: string): Promise<MangaDTO> {
 
     return normalizarManga(resposta.manga);
 }
+
 export async function listarMeusMangas(id: string): Promise<MangaDTO[]> {
     const resposta = await requisicaoAPI<RespostaListaMangas>(`/mangas/usuario/${id}`);
 
