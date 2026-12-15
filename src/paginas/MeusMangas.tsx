@@ -16,20 +16,12 @@ function MeusMangas() {
 
         async function carregarMangas() {
             try {
-                console.log("Login:", login);
-                console.log("ID do usuário:", login?.id);
-
                 if (!login?.id) return;
 
                 const dados = await listarMeusMangas(login.id) || [];
-
-                console.log("Resposta da API:", dados);
-                console.log("Quantidade:", dados.length);
-
                 setMangas(dados);
 
             } catch (error) {
-                console.error("Erro na API:", error);
                 setErro(String(error));
             }
         }

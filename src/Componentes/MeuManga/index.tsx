@@ -1,18 +1,12 @@
-
-<<<<<<< HEAD
-import type { MangaDTO } from "../../api";
-import { Link } from "react-router-dom";
-=======
 import { useNavigate } from "react-router-dom";
 import { excluirManga as excluirMangaAPI, type MangaDTO } from "../../api";
->>>>>>> f685fdbbc98b715341ed8d9a2e20a321f266a107
 
 type Props = {
     manga: MangaDTO;
 };
 
 function MeuManga({ manga }: Props) {
-    const navigate = useNavigate();
+    const navegador = useNavigate();
 
     async function handleExcluirManga(mangaId: string) {
         const confirmar = window.confirm(
@@ -26,7 +20,7 @@ function MeuManga({ manga }: Props) {
 
             alert("Mangá excluído com sucesso!");
 
-            // navigate("/MeusMangas");
+            navegador("/MeusMangas");
 
         } catch (error) {
             console.error("Erro ao excluir o mangá:", error);
@@ -37,13 +31,8 @@ function MeuManga({ manga }: Props) {
         }
     }
 
-
-    function useNavigate(){
-
-    }
-
     function editarManga(mangaId: string) {
-        // navigate();
+        navegador(`/mangas/${mangaId}/editar`);
     }
 
 
@@ -71,9 +60,12 @@ function MeuManga({ manga }: Props) {
             <br />
 
             <div className="MeuManga-Botoes">
-                <Link className="MeuManga-Botao-Editar" to={`/mangas/${manga.ID}/editar`}>
+                <button
+                    className="MeuManga-Botao-Editar"
+                    onClick={() => editarManga(manga.ID)}
+                >
                     Editar
-                </Link>
+                </button>
 
                 <button
                     onClick={() => handleExcluirManga(manga.ID)}

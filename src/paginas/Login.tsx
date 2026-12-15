@@ -1,6 +1,6 @@
 import { useContext, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { loginUsuario, type UsuarioDTO } from "../api";
+import { loginUsuario } from "../api";
 import { UsuarioLogadoContext } from "../contexts/contextAuth";
 
 function Login() {
@@ -8,7 +8,6 @@ function Login() {
 
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
-    const [usuario, setUsuario] = useState<UsuarioDTO | null>(null);
     const [mensagem, setMensagem] = useState("");
     const [carregando, setCarregando] = useState(false);
     const context = useContext(UsuarioLogadoContext);
@@ -25,10 +24,7 @@ function Login() {
                 EMAIL: email,
                 PASSWORDHASH: senha
             });
-            setUsuario(logado);
-            console.log(logado);
             context?.setUsuarioLogado(logado);
-            
 
             navegador("/");
         } catch (error) {

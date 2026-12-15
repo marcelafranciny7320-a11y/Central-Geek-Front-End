@@ -85,6 +85,8 @@ function EditarManga() {
             }
             setMensagemSucesso("Mangá atualizado com sucesso!");
             setCoverFile(null);
+
+            navigate("/MeusMangas");
         } catch (error) {
             setMensagemErro(error instanceof Error ? error.message : "Não foi possível atualizar o mangá.");
         } finally {

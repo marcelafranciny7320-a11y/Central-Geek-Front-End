@@ -16,7 +16,7 @@ export interface MangaDTO {
     COVER_IMAGE_URL: string;
     USE_CONDITION: string;
     OWNER_ID: string;
-    OWNER?: { ID: string }; 
+    OWNER?: ProprietarioMangaDTO;
     NOTES: string;
 }
 
@@ -292,6 +292,12 @@ function normalizarManga(manga: MangaDTO): MangaDTO {
         ...manga,
         COVER_IMAGE_URL: resolverUrlArquivo(manga.COVER_IMAGE_URL),
         OWNER_ID: manga.OWNER_ID ?? manga.OWNER?.ID ?? "",
+        OWNER: manga.OWNER
+            ? {
+                ...manga.OWNER,
+                AVATAR_URL: resolverUrlArquivo(manga.OWNER.AVATAR_URL),
+            }
+            : undefined,
     };
 }
 

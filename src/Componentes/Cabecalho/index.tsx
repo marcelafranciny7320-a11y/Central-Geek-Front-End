@@ -1,18 +1,9 @@
-
-import { useContext } from "react";
-import { UsuarioLogadoContext } from "../../contexts/contextAuth";
-
 import { Link, useSearchParams, useLocation } from "react-router-dom";
 import logo from "../../assets/logo.png";
 import { Dropdown } from "../menuzinho";
 
 
 function Cabecalho() {
-
-    // const [isMenuOpen, setIsMenuOpen] = useState(false);
-    // const toggleMenu = () => setIsMenuOpen((isOpen) => !isOpen);
-
-    const login = useContext(UsuarioLogadoContext);
 
     // Identifica a página atual
     const location = useLocation();
@@ -21,7 +12,6 @@ function Cabecalho() {
     const mostrarPesquisa =
         location.pathname === "/" ||
         location.pathname === "/MeusMangas";
-        location.pathname === "/Negociar";
 
     const [searchParams, setSearchParams] = useSearchParams();
 

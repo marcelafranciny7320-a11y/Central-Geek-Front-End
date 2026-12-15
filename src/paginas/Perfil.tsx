@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import { atualizarUsuario, resolverUrlArquivo, type alteraUsuarioDTO } from '../api';
 import { UsuarioLogadoContext } from '../contexts/contextAuth';
+import { useNavigate } from 'react-router-dom';
 
 interface UserProfile {
     USERNAME: string;
@@ -16,6 +17,8 @@ interface UserProfile {
 const AVATAR_PADRAO = 'https://live.staticflickr.com/65535/53935856585_1646638f45_6k.jpg';
 
 export function Perfil() {
+
+    const navigate = useNavigate();
     const login = useContext(UsuarioLogadoContext);
 
     const criarPerfilDoContexto = (): UserProfile => ({
@@ -106,6 +109,8 @@ export function Perfil() {
             setMensagemSucesso(true);
             setAvatarFile(null);
             setTimeout(() => setMensagemSucesso(false), 3000);
+
+            navigate('/');
         } catch (error) {
             setMensagemErro(error instanceof Error ? error.message : 'Não foi possível atualizar o perfil.');
         } finally {
